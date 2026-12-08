@@ -1039,15 +1039,16 @@ Object.values(P).forEach((p) => {
   /* ---------- assets ---------- */
   function link(href, id) { var l = d.createElement('link'); l.rel = 'stylesheet'; l.href = href; if (id) l.id = id; d.head.appendChild(l); return l; }
   function script(src) { var s = d.createElement('script'); s.src = src; d.head.appendChild(s); return s; }
-  var pending = 3;
+  var needMap = route.page && /type="map"/.test((P[route.page] || {}).body || '');
+  var pending = needMap ? 3 : 2;
   function ready() { if (--pending) return; boot(); }
   function whenLoaded(el) { var ok = false; el.onload = el.onerror = function () { if (!ok) { ok = true; ready(); } }; }
   link('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&display=swap');
-  link('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css');
-  whenLoaded(link(BASE + 'skin/skin.css?v=1796715618109', 'mt-skin-css'));
-  whenLoaded(script('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js'));
+  if (needMap) link('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css');
+  whenLoaded(link(BASE + 'skin/skin.css?v=1796715972344', 'mt-skin-css'));
+  if (needMap) whenLoaded(script('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js'));
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', ready); else ready();
-  setTimeout(function () { if (window.__mtSkinOK === undefined) fail(new Error('timeout')); }, 15000);
+  setTimeout(function () { if (window.__mtSkinOK === undefined) fail(new Error('timeout')); }, 30000);
 
   function boot() {
     if (window.__mtSkinOK !== undefined) return;
@@ -1345,7 +1346,7 @@ function renderIndexAll() { const main = $('#main'); $('#bg').style.backgroundIm
 MT.render = (r) => { if (r.media) renderMedia(r.media); else renderPage(r.page); buildToc(r.page || ''); };
 })();
 
-      MT.render(route);
+      MT.render(route); MT.fixLinks(d.getElementById('mtw'));
       d.documentElement.classList.add('mt-skinned');
       window.__mtSkinOK = true; release();
     } catch (e) { fail(e); }
