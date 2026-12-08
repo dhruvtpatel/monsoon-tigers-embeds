@@ -8,6 +8,7 @@ window.MTSIG = async function (root) {
   const walk = (el) => {
     for (const c of el.children) {
       if (c.closest('.leaflet-pane,.leaflet-control-container')) continue;
+      if (c.parentElement.closest('.versionfoot')) continue;
       const cs = getComputedStyle(c); if (cs.display === 'none') continue;
       const r = c.getBoundingClientRect();
       const own = [...c.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join('').trim().slice(0, 24);
