@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>208 + 2 inscriptions</title><link rel="stylesheet" href="w.css">
+<style>body{background:#f4f1ea;color:#333}.wrap{position:absolute;inset:0 0 44px 0;display:flex}.sh{flex:1.3}.sh svg{width:100%;height:100%}.ev{flex:1;padding:18px 18px 0 4px}.ev .y{font:900 40px/1 Lato;color:#02547e}.ev p{font:15px/1.5 Georgia,serif;margin-top:8px;color:#333}.ev .k{display:flex;gap:14px;margin-top:14px;font:12px Lato;color:#666}.ev i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.ctl{background:#e7e2d6;border-top:1px solid #d5cfc0}.ctl input{flex:1;accent-color:#02547e}.ticks{display:flex;gap:10px;font:700 11px Lato;color:#666}.ticks span{cursor:pointer}.ticks span.on{color:#02547e}
+@media(max-width:560px){.ev{display:none}}</style></head>
+<body>
+<div class="wrap"><div class="sh" id="sh"></div><div class="ev"><div class="y" id="y">1078</div><p id="p"></p><div class="k"><span><i style="background:#c08a2b"></i>Counted by Naidu, 1990</span><span><i style="background:#2f8fc4"></i>Odia, identified 2025</span></div><p style="font-size:12px;color:#888;font-family:Lato">Each dot is one inscription, arranged as a tortoise shell. Dots are not placed by date.</p></div></div>
+<div class="ctl"><input type="range" id="r" min="1050" max="2030" value="1078" aria-label="Year"><div class="ticks" id="t"></div></div>
+<script type="module">
+import { Sound } from './core.js';
+const snd = new Sound(), NS = 'http://www.w3.org/2000/svg', $ = (s) => document.querySelector(s);
+const EV = [[1078, 'Anantavarman Chodaganga of the Eastern Ganga dynasty begins his reign (r. 1078–1147). The temple is flourishing by the late eleventh century.'], [1281, 'An inscription of the Madhva teacher Naraharitirtha, dated Saka 1203, is carved at the temple (<em>Epigraphia Indica</em> 6, no. 25).'], [1463, 'Odia inscriptions of the Gajapati king Kapilendra are cut into pillars of the pavilion by the tank, one dated to his 34th regnal year.'], [1990, 'G. Sudhakar Naidu counts <b>208 inscriptions</b> at Srikurmam, mostly in Telugu and Sanskrit.'], [2025, 'Epigraphist Bishnu Mohan Adhikari identifies the two Kapilendra records, reported as the <b>first Odia inscriptions</b> at the temple.']];
+const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '-300 -270 600 520');
+svg.innerHTML = `<g fill="none" stroke="#c9bfa8" stroke-width="1.3"><ellipse rx="225" ry="170"/><path d="M-225 0 q-50 -10 -66 -50 q34 0 60 26 M225 0 q50 -10 66 -50 q-34 0 -60 26 M-170 112 q-26 44 -8 80 q22 -26 26 -62 M170 112 q26 44 8 80 q-22 -26 -26 -62"/><ellipse cy="-202" rx="34" ry="30"/></g>`;
+const dots = []; for (let i = 0; i < 208; i++) { const r = Math.sqrt((i + .5) / 208), a = i * Math.PI * (3 - Math.sqrt(5)), c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', Math.cos(a) * r * 205); c.setAttribute('cy', Math.sin(a) * r * 152); c.setAttribute('r', 4.6); c.setAttribute('fill', '#ddd6c6'); c.style.transition = `fill .5s ${(i % 52) * 10}ms`; svg.appendChild(c); dots.push(c); }
+const od = [-14, 14].map((x) => { const c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', x); c.setAttribute('cy', -202); c.setAttribute('r', 7); c.setAttribute('fill', 'none'); c.setAttribute('stroke', 'transparent'); c.setAttribute('stroke-width', 2); svg.appendChild(c); return c; });
+$('#sh').appendChild(svg);
+EV.forEach(([y]) => { const s = document.createElement('span'); s.textContent = y; s.onclick = () => { $('#r').value = y; set(y); }; $('#t').appendChild(s); });
+let lk = -2; function set(y) { let k = -1; EV.forEach(([e], i) => { if (y >= e) k = i; }); $('#y').textContent = k >= 0 ? EV[k][0] : Math.round(y); $('#p').innerHTML = k >= 0 ? EV[k][1] : 'Before the earliest dated records.';
+  [...$('#t').children].forEach((s, i) => s.classList.toggle('on', i === k)); dots.forEach((c) => c.setAttribute('fill', y >= 1990 ? '#c08a2b' : '#ddd6c6'));
+  od.forEach((c) => { c.setAttribute('stroke', y >= 1463 ? '#2f8fc4' : 'transparent'); c.setAttribute('fill', y >= 2025 ? '#2f8fc4' : 'none'); });
+  if (k !== lk) { if (lk !== -2) { snd.start(); snd.bell(300 + k * 60, 0.1, 2.5); } lk = k; } }
+$('#r').addEventListener('input', (e) => set(+e.target.value)); set(1078);
+</script></body></html>

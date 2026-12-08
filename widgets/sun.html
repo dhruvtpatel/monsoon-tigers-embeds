@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Facing west</title><link rel="stylesheet" href="w.css">
+<style>.sky{position:absolute;inset:0 0 44px 0;touch-action:none;transition:background 0.2s}.sky svg{width:100%;height:100%}</style></head>
+<body>
+<div class="sky" id="sky"><svg viewBox="0 0 700 380" preserveAspectRatio="xMidYMid meet">
+<defs><radialGradient id="g"><stop offset="0" stop-color="#fff6d0"/><stop offset=".5" stop-color="#ffc35e"/><stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/></radialGradient><linearGradient id="cone" x1="1" x2="0"><stop offset="0" stop-color="#ffe2a0" stop-opacity=".8"/><stop offset="1" stop-color="#ffe2a0" stop-opacity="0"/></linearGradient></defs>
+<path d="M70 300 A280 250 0 0 1 630 300" fill="none" stroke="rgba(255,255,255,.3)" stroke-dasharray="3 7"/>
+<text x="40" y="335" fill="#fff" font-family="Lato" font-weight="700" font-size="12" letter-spacing="2">WEST · SUNSET</text><text x="545" y="335" fill="#ccc" font-family="Lato" font-weight="700" font-size="12" letter-spacing="2">SUNRISE · EAST</text>
+<g transform="translate(350 300)"><polygon id="gz" points="-30,-12 -280,-80 -280,80 -30,12" fill="url(#cone)" opacity=".1"/>
+<rect x="-110" y="-55" width="220" height="110" fill="rgba(0,0,0,.45)" stroke="#ddd"/><rect x="-30" y="-26" width="60" height="52" fill="rgba(255,255,255,.08)" stroke="#fff"/>
+<g fill="none" stroke="#fff" stroke-width="2" transform="scale(.8)"><ellipse rx="16" ry="12"/><circle cx="-20" r="5"/></g>
+<circle id="fe" cx="150" cy="0" r="8" fill="#ddd"/><text x="125" y="30" fill="#ddd" font-family="Lato" font-size="10" letter-spacing="1">EAST FLAG POST</text>
+<circle id="fw" cx="-150" cy="0" r="8" fill="#333" stroke="#ddd"/><text x="-185" y="30" fill="#ddd" font-family="Lato" font-size="10" letter-spacing="1">WEST FLAG POST</text>
+<text x="-36" y="-34" fill="#ddd" font-family="Lato" font-size="10" letter-spacing="1">SANCTUM</text></g>
+<g id="sun" style="cursor:grab"><circle r="54" fill="url(#g)"/><circle r="18" fill="#fff4c8"/></g></svg></div>
+<div class="lbl">Orientation · schematic plan, not to scale</div>
+<div class="ctl"><div class="st" id="st">Drag the sun from east to west.</div></div>
+<script type="module">
+import { Sound } from './core.js';
+const snd = new Sound(), sky = document.getElementById('sky'), svg = sky.querySelector('svg'), sun = svg.querySelector('#sun'); let a = 0.08, drag = false, rang = false;
+const place = () => { const x = 350 + 280 * Math.cos(Math.PI * a), y = 300 - 250 * Math.sin(Math.PI * a); sun.setAttribute('transform', `translate(${x} ${y})`);
+  const w = a > 0.78, h = Math.sin(Math.PI * a); sky.style.background = `linear-gradient(#${w ? '3a2a3a' : '1f3346'} , #${w ? 'b0684a' : (a < .2 ? 'b07a52' : '4a7aa0')})`;
+  svg.querySelector('#gz').setAttribute('opacity', 0.1 + Math.max(0, (a - 0.5) * 1.6)); svg.querySelector('#fw').setAttribute('fill', w ? '#ffe2a0' : '#333');
+  document.getElementById('st').innerHTML = w ? '<b>The image faces west,</b> and the west flag post answers the east one (temple tradition).' : a < 0.2 ? 'Most South Indian temples face east, toward sunrise.' : 'Keep dragging west.';
+  if (w && !rang) { rang = true; snd.bell(330, 0.18, 5); } if (a < 0.6) rang = false; };
+const pt = (e) => { const r = svg.getBoundingClientRect(), s = Math.min(r.width / 700, r.height / 380), ox = (r.width - 700 * s) / 2, oy = (r.height - 380 * s) / 2; const x = (e.clientX - r.left - ox) / s, y = (e.clientY - r.top - oy) / s; return Math.atan2((300 - y) / 250, (x - 350) / 280) / Math.PI; };
+sky.addEventListener('pointerdown', (e) => { snd.start(); drag = true; sky.setPointerCapture(e.pointerId); a = Math.max(.02, Math.min(.98, pt(e))); place(); });
+sky.addEventListener('pointermove', (e) => { if (drag) { a = Math.max(.02, Math.min(.98, pt(e))); place(); } }); sky.addEventListener('pointerup', () => (drag = false)); place();
+</script></body></html>

@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Churn the ocean</title><link rel="stylesheet" href="w.css"></head>
+<body>
+<canvas id="gl"></canvas>
+<div class="pad" id="pad" style="cursor:ew-resize"></div>
+<div class="lbl">Churning of the ocean · Angkor Wat</div>
+<div class="note" id="note"></div>
+<div class="ctl"><button class="g" id="again" style="display:none">Again</button><div class="meter"><i id="m"></i></div><div class="st" id="st">Drag left and right on the relief to pull the serpent.</div></div>
+<script type="module">
+import { Stage, Sound, loadImg, tween, sleep } from './core.js';
+const stage = new Stage(document.getElementById('gl')), snd = new Sound(), U = stage.u, $ = (s) => document.querySelector(s);
+stage.set(0, await loadImg('../media/angkor.jpg'));
+let acc = 0, vel = 0, g = 0, done = false, last = null, down = false;
+function reset() { Object.assign(U, { swirl: 0, shake: 0 }); U.spot = [0, 0, 0]; U.focA = [0.5, 0.36]; U.swirlC = [0.5, 0.52]; acc = vel = g = 0; done = false; $('#m').style.width = '0%'; $('#note').classList.remove('on'); $('#st').textContent = 'Drag left and right on the relief to pull the serpent.'; $('#again').style.display = 'none'; }
+reset();
+const pad = $('#pad');
+pad.addEventListener('pointerdown', (e) => { snd.start(); down = true; last = e.clientX; pad.setPointerCapture(e.pointerId); });
+pad.addEventListener('pointerup', () => (down = false));
+pad.addEventListener('pointermove', (e) => { if (!down || done) return; const dx = e.clientX - last; last = e.clientX; acc += dx; vel += Math.abs(dx) * 0.6; g = Math.min(1, g + Math.abs(dx) / 2200); $('#m').style.width = g * 100 + '%'; if (g >= 1) reveal(); });
+(function loop() { acc *= 0.94; vel *= 0.9; if (!done) { U.swirl += (Math.max(-3, Math.min(3, acc * 0.01)) - U.swirl) * 0.12; const r = snd.noise('r'); r && (r.fade(Math.min(0.5, vel * 0.02), 0.15), r.muffle(160 + vel * 9, 0.2)); } requestAnimationFrame(loop); })();
+async function reveal() { done = true; const r = snd.noise('r'); U.shake = 1; snd.thud(0.6); await sleep(700);
+  tween(U, 'shake', 0, 1200); tween(U, 'swirl', 0, 1600); r && r.fade(0, 2);
+  const o = { y: U.focA[1] }; await new Promise((res) => { tween(o, 'y', 0.86, 2200).then(res); (function f() { U.focA = [0.5, o.y]; if (o.y < 0.86) requestAnimationFrame(f); })(); });
+  const [sx, sy] = stage.imgToScreen(0.46, 0.85); const s = { r: 0 }; tween(s, 'r', 0.3, 1200); (function f() { U.spot = [sx, sy, s.r]; if (s.r < 0.3) requestAnimationFrame(f); })();
+  snd.conch(233, 3.6, 0.14);
+  $('#note').textContent = 'As Mount Mandara sinks, Vishnu becomes Kurma, the tortoise, and holds it on his back. At Srikurmam, this tortoise is the god in the sanctum.'; $('#note').classList.add('on');
+  $('#st').innerHTML = '<b>Kurma revealed.</b>'; $('#again').style.display = ''; }
+$('#again').onclick = reset;
+</script></body></html>

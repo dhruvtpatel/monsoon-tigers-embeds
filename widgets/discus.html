@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shveta Pushkarini: the discus and the tortoises</title><link rel="stylesheet" href="w.css">
+<style>#ck{position:absolute;width:80px;height:80px;left:0;top:0;opacity:0;pointer-events:none}.t{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;pointer-events:none;opacity:0;transition:opacity 1.4s}.t.in{opacity:.95}</style></head>
+<body>
+<canvas id="gl"></canvas><canvas id="drops"></canvas>
+<div class="pad" id="pad" style="cursor:crosshair"></div>
+<svg id="ck" viewBox="-60 -60 120 120"><g fill="none" stroke="#f2f2f2" stroke-width="5"><circle r="50"/><circle r="12" fill="#f2f2f2"/><g id="sp"></g></g></svg>
+<div id="tt"></div>
+<div class="lbl">Shveta Pushkarini · Srikurmam</div>
+<div class="note" id="note"></div>
+<div class="ctl"><button class="b" id="go">Throw the discus</button><div class="st" id="st">Tap the water for ripples. The legend, in two parts.</div></div>
+<script type="module">
+import { Stage, Sound, Drops, loadImg, tween, sleep } from './core.js';
+const stage = new Stage(document.getElementById('gl')), drops = new Drops(document.getElementById('drops')), snd = new Sound(), U = stage.u, $ = (s) => document.querySelector(s);
+stage.set(0, await loadImg('../media/tank.jpg')); U.focA = [0.5, 0.62];
+const NS = 'http://www.w3.org/2000/svg'; for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2, l = document.createElementNS(NS, 'line'); l.setAttribute('x1', 12 * Math.cos(a)); l.setAttribute('y1', 12 * Math.sin(a)); l.setAttribute('x2', 50 * Math.cos(a)); l.setAttribute('y2', 50 * Math.sin(a)); $('#sp').appendChild(l); }
+$('#pad').addEventListener('pointerdown', (e) => { snd.start(); const r = e.currentTarget.getBoundingClientRect(); stage.ripple((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); snd.splash(0.08); });
+const TURTLE = `<svg viewBox="-40 -40 80 80"><g fill="rgba(30,45,40,.45)" stroke="#f0f0f0" stroke-width="2.4"><path d="M-20 -14 q-14 -8 -16 -18 q10 2 20 10Z M20 -14 q14 -8 16 -18 q-10 2 -20 10Z M-18 14 q-12 8 -12 16 q9 -2 16 -10Z M18 14 q12 8 12 16 q-9 -2 -16 -10Z"/><ellipse cx="0" cy="-27" rx="7" ry="8"/><ellipse rx="22" ry="25"/></g></svg>`;
+let T = [], thrown = false;
+$('#go').onclick = async () => { if (thrown) return; thrown = true; snd.start(); $('#go').disabled = true;
+  const ck = $('#ck'), W = innerWidth, H = innerHeight - 44, tx = W * 0.55, ty = H * 0.7;
+  $('#note').textContent = 'To cure King Shveta, Vishnu cuts a lake into the earth with his discus…'; $('#note').classList.add('on');
+  await ck.animate([{ opacity: 0, transform: `translate(${W}px,-80px) rotate(0)` }, { opacity: 1, offset: .15 }, { opacity: 1, transform: `translate(${tx - 40}px,${ty - 40}px) rotate(1260deg)` }], { duration: 1400, easing: 'cubic-bezier(.4,0,.9,.6)', fill: 'forwards' }).finished;
+  snd.thud(0.5); snd.splash(0.4); U.shake = 0.6; tween(U, 'shake', 0, 800); for (let i = 0; i < 4; i++) setTimeout(() => stage.ripple(tx / W + (Math.random() - .5) * .05, ty / innerHeight), i * 140); drops.pour(tx / W, 70);
+  ck.animate([{ opacity: 1 }, { opacity: 0, transform: `translate(${tx - 40}px,${ty}px) rotate(1600deg) scale(.3)` }], { duration: 700, fill: 'forwards' });
+  await sleep(1400); $('#note').textContent = '…and a later tradition says bones placed in the tank turn into tortoises.'; snd.bell(440, 0.12, 4);
+  for (let i = 0; i < 6; i++) { const d = document.createElement('div'); d.className = 't'; d.innerHTML = TURTLE; $('#tt').appendChild(d); T.push({ el: d, x: .55 + (Math.random() - .5) * .1, y: .7, h: Math.random() * 6.28, s: .02 + Math.random() * .02, nr: 1 }); setTimeout(() => d.classList.add('in'), 100 + i * 150); }
+  $('#st').innerHTML = '<b>Both legends come from temple and devotional literature.</b>'; };
+let last = performance.now();
+(function loop(now) { now = now || last; const dt = Math.min(.05, (now - last) / 1000); last = now; const Hh = innerHeight - 44;
+  T.forEach((t) => { t.h += (Math.random() - .5) * 1.6 * dt; t.x += Math.cos(t.h) * t.s * dt; t.y += Math.sin(t.h) * t.s * dt * .6; if (t.x < .08 || t.x > .95) t.h = Math.PI - t.h; if (t.y < .55 || t.y > .92) t.h = -t.h; t.x = Math.max(.08, Math.min(.95, t.x)); t.y = Math.max(.55, Math.min(.92, t.y));
+    t.el.style.left = t.x * 100 + '%'; t.el.style.top = t.y * Hh + 'px'; t.el.style.transform = `rotate(${t.h * 57.3 + 90}deg)`; if ((t.nr -= dt) < 0) { t.nr = 2.5 + Math.random() * 3; stage.ripple(t.x, t.y * Hh / innerHeight); } });
+  requestAnimationFrame(loop); })();
+</script></body></html>

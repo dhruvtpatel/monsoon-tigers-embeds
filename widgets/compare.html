@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Compare</title><link rel="stylesheet" href="w.css">
+<style>.cmp{position:absolute;inset:0;cursor:ew-resize;touch-action:none;background:#111}.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}.cmp img.fit{object-fit:contain}.h{position:absolute;top:0;bottom:0;width:2px;background:#fff;transform:translateX(-1px)}.h:after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;background:#fff;color:#222;display:grid;place-items:center;font-size:15px;box-shadow:0 2px 10px rgba(0,0,0,.5)}.l2{left:auto;right:10px}</style></head>
+<body>
+<div class="cmp" id="c"><img id="b" alt=""><img id="a" class="top" alt=""><div class="h" id="h"></div></div>
+<div class="lbl" id="la"></div><div class="lbl l2" id="lb"></div>
+<script>
+const q = new URLSearchParams(location.search), $ = (s) => document.querySelector(s);
+$('#a').src = '../media/' + q.get('a'); $('#b').src = '../media/' + q.get('b'); $('#la').textContent = q.get('la') || ''; $('#lb').textContent = q.get('lb') || '';
+if (q.get('fit')) { $('#a').classList.add('fit'); $('#b').classList.add('fit'); }
+const c = $('#c'); let d = false;
+const set = (x) => { const r = c.getBoundingClientRect(), p = Math.max(0, Math.min(1, (x - r.left) / r.width)); $('#a').style.clipPath = `inset(0 ${100 - p * 100}% 0 0)`; $('#h').style.left = p * 100 + '%'; };
+c.addEventListener('pointerdown', (e) => { d = true; c.setPointerCapture(e.pointerId); set(e.clientX); }); c.addEventListener('pointermove', (e) => d && set(e.clientX)); c.addEventListener('pointerup', () => (d = false));
+addEventListener('load', () => set(innerWidth * 0.5)); set(innerWidth * 0.5);
+</script></body></html>

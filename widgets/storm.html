@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>December 1964</title><link rel="stylesheet" href="w.css"></head>
+<body>
+<canvas id="gl"></canvas><canvas id="drops"></canvas>
+<div class="lbl">22–23 December 1964</div>
+<div class="note on" id="note">A cyclone strikes Pamban Island and destroys the town of Dhanushkodi at its tip.</div>
+<div class="ctl"><button class="b" id="go">Start the storm</button><div class="st" id="st">Sound on.</div></div>
+<script type="module">
+import { Stage, Sound, Drops, loadImg, tween } from './core.js';
+const stage = new Stage(document.getElementById('gl')), drops = new Drops(document.getElementById('drops')), snd = new Sound(), U = stage.u, $ = (s) => document.querySelector(s);
+stage.set(0, await loadImg('../media/beach.jpg')); stage.set(1, await loadImg('../media/corridor3.jpg')); U.focA = [0.5, 0.55]; U.focB = [0.55, 0.57]; U.dark = 0.5;
+let state = 0, ocean, next = 0;
+$('#go').onclick = () => {
+  if (state === 0) { snd.start(); state = 1; ocean = snd.loop('o', '../media/ocean.mp3'); ocean.fade(1, 1); const w = snd.noise('w', 'white'); w.muffle(900, .3); w.fade(.22, 2); tween(U, 'dark', .85, 1500); drops.rain = 1; drops.tint = '190,215,235'; $('#go').textContent = 'Shelter in the corridor'; $('#st').textContent = 'Wind, rain and the sea.'; }
+  else if (state === 1) { state = 2; tween(U, 'mixB', 1, 2200); tween(U, 'dark', .45, 2200); drops.rain = .06; const w = snd.noise('w'); w.muffle(260, 2); w.fade(.1, 2); ocean.muffle(350, 2); ocean.fade(.5, 2);
+    $('#note').textContent = 'The Hindu reported that thousands of people found protection inside the temple’s corridors during the storm.'; $('#go').textContent = 'Reset'; $('#st').textContent = 'Report of 27 Dec 1964, quoted in The Hindu’s later retrospective.'; }
+  else { location.reload(); } };
+(function loop(now) { if (state === 1 && now > next) { next = now + 2500 + Math.random() * 4500; U.flash = .55; tween(U, 'flash', 0, 450); setTimeout(() => snd.thud(.5), 300 + Math.random() * 600); } requestAnimationFrame(loop); })(0);
+</script></body></html>

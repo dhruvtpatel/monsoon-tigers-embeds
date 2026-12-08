@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Agni Tirtham: hold to bathe</title><link rel="stylesheet" href="w.css"></head>
+<body>
+<canvas id="gl"></canvas><canvas id="drops"></canvas>
+<div class="pad" id="pad"></div>
+<div class="lbl">Agni Tirtham · the sea bath</div>
+<div class="note" id="note"></div>
+<div class="ctl"><button class="b" id="hold">Hold to bathe</button><div class="meter"><i id="m"></i></div><div class="st" id="st">Press and hold. Sound on.</div></div>
+<script type="module">
+import { Stage, Sound, Drops, loadImg, tween, sleep } from './core.js';
+const stage = new Stage(document.getElementById('gl')), drops = new Drops(document.getElementById('drops')), snd = new Sound(), U = stage.u;
+const img = await loadImg('../media/beach.jpg'); stage.set(0, img); U.focA = [0.5, 0.55];
+let hold = false, done = false, ocean;
+const $ = (s) => document.querySelector(s);
+function start() { if (snd.ctx) return; snd.start(); ocean = snd.loop('o', '../media/ocean.mp3'); ocean.fade(0.6, 1.5); }
+const on = (e) => { e.preventDefault(); start(); hold = true; snd.splash(0.12); }, off = () => (hold = false);
+const b = $('#hold'); b.addEventListener('pointerdown', on); ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => b.addEventListener(ev, off));
+addEventListener('keydown', (e) => { if (e.code === 'Space') { start(); hold = true; e.preventDefault(); } }); addEventListener('keyup', (e) => { if (e.code === 'Space') hold = false; });
+$('#pad').addEventListener('pointerdown', (e) => { start(); const r = e.currentTarget.getBoundingClientRect(); stage.ripple((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); snd.splash(0.08); });
+(function loop() { if (!done) { U.water += ((hold ? 1 : 0) - U.water) * (hold ? 0.014 : 0.05); $('#m').style.width = U.water * 100 + '%';
+    ocean && ocean.muffle(U.water > 0.6 ? 450 : 20000, 0.3); if (U.water > 0.985) finish(); } requestAnimationFrame(loop); })();
+async function finish() { done = true; snd.bell(392, 0.16, 4); await sleep(600); ocean && ocean.muffle(20000, 1);
+  tween(U, 'water', 0, 1800); drops.pour(0.5, 140); setTimeout(() => drops.pour(0.25, 60), 250); setTimeout(() => drops.pour(0.75, 60), 450);
+  $('#note').textContent = 'Pilgrims bathe in the sea first. Agni Tirtham lies outside the temple walls and is not one of the twenty-two wells inside.'; $('#note').classList.add('on');
+  $('#st').innerHTML = '<b>Bathed.</b> Next: the twenty-two wells.'; b.textContent = 'Again'; b.onclick = () => { done = false; $('#note').classList.remove('on'); $('#st').textContent = 'Press and hold.'; b.textContent = 'Hold to bathe'; b.onclick = null; }; }
+</script></body></html>
