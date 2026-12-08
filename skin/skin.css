@@ -1,11 +1,11 @@
 /* Monsoon Tigers skin: the local preview's stylesheet, used inside the skin's shadow root. Built by build-skin.js. */
-:host{all:initial;display:block}
+:host{all:initial!important;display:block!important}
 #hdr,#toc{display:none!important}
 /* Local mimic of Scalar 2 "Cantaloupe" interface, as used by the HAA 81 book */
 
 *{box-sizing:border-box}
 
-:host{margin:0;font:16px/1.5 Georgia,Times,serif;color:#333;background:#8f8f8f;min-height:100vh}
+:host{margin:0!important;font:16px/1.5 Georgia,Times,serif!important;color:#333!important;background:#8f8f8f!important;min-height:100vh!important}
 a{color:#026697;text-decoration:none}
 a:hover{text-decoration:underline}
 .heading_font{font-family:Lato,Arial,sans-serif}
