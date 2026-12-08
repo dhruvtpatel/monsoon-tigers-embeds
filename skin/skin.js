@@ -10,7 +10,7 @@
   function fail(e) {
     if (e) console.error('[mt-skin]', e);
     var w = d.getElementById('mtw'); if (w) w.parentNode.removeChild(w);
-    var c = d.getElementById('mt-skin-css'); if (c) c.parentNode.removeChild(c);
+    var c = d.getElementById('mt-hide'); if (c) c.parentNode.removeChild(c);
     window.__mtSkinOK = false; release();
   }
   if (/[?&]noskin\b/.test(location.search)) { release(); return; }
@@ -1046,8 +1046,10 @@ Object.values(P).forEach((p) => {
   function ready() { if (--pending) return; boot(); }
   function whenLoaded(el) { var ok = false; el.onload = el.onerror = function () { if (!ok) { ok = true; ready(); } }; }
   link('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&display=swap');
-  if (needMap) link('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css');
-  whenLoaded(link(BASE + 'skin/skin.css?v=1796745113033', 'mt-skin-css'));
+  var css = { skin: '', leaflet: '' };
+  function getCss(url, key) { fetch(url).then(function (r) { return r.text(); }).then(function (t) { css[key] = t; ready(); }, function () { ready(); }); }
+  getCss(BASE + 'skin/skin.css?v=1796745381726', 'skin');
+  if (needMap) { pending++; getCss('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css', 'leaflet'); }
   if (needMap) whenLoaded(script('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js'));
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', ready); else ready();
   setTimeout(function () { if (window.__mtSkinOK === undefined) fail(new Error('timeout')); }, 30000);
@@ -1055,12 +1057,17 @@ Object.values(P).forEach((p) => {
   function boot() {
     if (window.__mtSkinOK !== undefined) return;
     try {
+      var LP = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/';
+      if (window.L) L.Icon.Default.imagePath = LP;
+      MT.styles = '<style>' + css.leaflet.replace(/url\(images\//g, 'url(' + LP) + '\n' + css.skin + '</style>';
+      var h = d.createElement('style'); h.id = 'mt-hide'; h.textContent = 'body>article,body>.bg_screen{display:none!important}'; d.head.appendChild(h);
 /* Local mimic of the Scalar 2 "Cantaloupe" reader: router, layouts, inline media, notes,
    annotations, widgets (map, timeline, visualization, carousel, cards, glossary, audio). */
 (() => {
 const P = window.PAGES, M = window.MEDIA, T = window.TERMS;
 const __w = document.createElement('div'); __w.id = 'mtw'; const __art = document.querySelector('body > article'); __art.parentNode.insertBefore(__w, __art.nextSibling);
-const $ = (s, r = __w) => r.querySelector(s), $$ = (s, r = __w) => [...r.querySelectorAll(s)];
+const __s = MT.root = __w.attachShadow({ mode: 'open' });
+const $ = (s, r = __s) => r.querySelector(s), $$ = (s, r = __s) => [...r.querySelectorAll(s)];
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const BOOK = 'HAA 81: Art of Monsoon Asia', HOME = 'monsoon-tigers';
 const mimg = (s) => MT.media(M[s]);
@@ -1084,7 +1091,7 @@ function refsToMedia(ms) { return Object.keys(P).filter((k) => !P[k].stub && med
 function taggedWith(key) { const pages = Object.keys(P).filter((k) => (P[k].tags || []).includes(key) && !/^t\d\d$/.test(k)); const media = Object.keys(M).filter((k) => M[k].kind !== 'audio' && (M[k].tags || []).includes(key)); return { pages, media }; }
 
 /* ---------- shell ---------- */
-__w.innerHTML = `
+__s.innerHTML = MT.styles + `
 <div id="bg"></div>
 <nav id="hdr" role="navigation">
   <button class="ic" id="mMenu" title="Main navigation for the project" style="background-image:url(https://dhruvtpatel.github.io/monsoon-tigers-embeds/ui/menu_icon.png)"></button>
@@ -1152,11 +1159,11 @@ function lightbox(s) { const m = M[s]; $('#lbI').src = mimg(s); $('#lbT').textCo
 /* ---------- notes ---------- */
 let notePop = null;
 function closeNote() { notePop && notePop.remove(); notePop = null; }
-document.addEventListener('click', (e) => { const n = e.target.closest('.note-link'); if (!n) { if (!e.target.closest('.notepop')) closeNote(); return; }
+__s.addEventListener('click', (e) => { const n = e.target.closest('.note-link'); if (!n) { if (!e.target.closest('.notepop')) closeNote(); return; }
   closeNote(); const slug = n.dataset.n, p = P[slug]; if (!p) return; const key = p.tagKey; const tw = key ? taggedWith(key) : { media: [] };
   notePop = document.createElement('div'); notePop.className = 'notepop';
   notePop.innerHTML = `<h4>${esc(p.title)}</h4>${p.alt ? `<div style="font:italic 13px Georgia;color:#888;margin-bottom:4px">${esc(p.alt)}</div>` : ''}<div>${key ? esc(T[key][2]) : p.body}</div>${tw.media.length ? `<div class="thumbs">${tw.media.slice(0, 4).map((m) => `<img src="${mimg(m)}" alt="">`).join('')}</div>` : ''}${p.type !== 'note' ? `<a class="go" href="${href(slug)}">Go to ${p.type === 'tag' ? 'tag' : 'note'} →</a>` : ''}`;
-  __w.appendChild(notePop); const r = n.getBoundingClientRect(); notePop.style.left = Math.min(innerWidth - 360, Math.max(10, r.left + scrollX - 20)) + 'px'; notePop.style.top = r.bottom + scrollY + 8 + 'px'; });
+  __s.appendChild(notePop); const r = n.getBoundingClientRect(); notePop.style.left = Math.min(innerWidth - 360, Math.max(10, r.left + scrollX - 20)) + 'px'; notePop.style.top = r.bottom + scrollY + 8 + 'px'; });
 
 /* ---------- widgets ---------- */
 function expandNodes(spec) { return spec.split(',').flatMap((x) => { x = x.trim(); if (x.endsWith('*')) { const p = P[x.slice(0, -1)]; return p && p.path ? p.path : []; } return [x]; }); }
@@ -1207,7 +1214,7 @@ function carouselW(items, cap, tall) { const c = document.createElement('div'); 
   c.querySelector('.pv').onclick = () => go(i - 1); c.querySelector('.nx').onclick = () => go(i + 1); return wrapW(c, cap, false); }
 
 function glossaryW(list) { const d = document.createElement('div'); d.className = 'wdg';
-  d.innerHTML = `<div class="az">${list.map((k) => `<a href="#gl-${k}" onclick="event.preventDefault();document.getElementById('gl-${k}').scrollIntoView({behavior:'smooth',block:'start'})">${esc(T[k][0])}</a>`).join('')}</div>`;
+  d.innerHTML = `<div class="az">${list.map((k) => `<a href="#gl-${k}" onclick="event.preventDefault();this.getRootNode().getElementById('gl-${k}').scrollIntoView({behavior:'smooth',block:'start'})">${esc(T[k][0])}</a>`).join('')}</div>`;
   list.forEach((k) => { const [t, alt, def] = T[k]; const tw = taggedWith(k); const hero = tw.media[0];
     d.insertAdjacentHTML('beforeend', `<div class="gl-term" id="gl-${k}" style="scroll-margin-top:70px"><a href="${href('term-' + k)}">${hero ? `<img class="gimg" src="${mimg(hero)}" alt="">` : '<div class="gimg"></div>'}</a><div><h3><a href="${href('term-' + k)}" style="color:#333">${esc(t)}</a></h3><div class="alt">${esc(alt)}</div><p>${esc(def)}</p>
       <div class="mini">${tw.media.map((m) => `<a href="${href('media/' + m)}" title="${esc(M[m].title)}"><img src="${mimg(m)}" alt=""></a>`).join('')}</div>
@@ -1348,12 +1355,12 @@ function renderIndexAll() { const main = $('#main'); $('#bg').style.backgroundIm
 MT.render = (r) => { if (r.media) renderMedia(r.media); else renderPage(r.page); buildToc(r.page || ''); };
 })();
 
-      MT.render(route); MT.fixLinks(d.getElementById('mtw'));
+      MT.render(route); MT.fixLinks(MT.root);
       /* Scalar writes its version line late; copy it into the footer when it appears */
       var tries = 0, iv = setInterval(function () {
         if (++tries > 60) return clearInterval(iv);
         if (!d.querySelector('body > article #scalar-credit')) return;
-        clearInterval(iv); var V = MT.version(), f = d.querySelector('#mtw .versionfoot > div'); if (!f || !V.n) return;
+        clearInterval(iv); var V = MT.version(), f = MT.root.querySelector('.versionfoot > div'); if (!f || !V.n) return;
         var a = f.querySelectorAll('a'); a[0].textContent = 'Version ' + V.n; a[0].href = V.vurl; a[1].href = V.all; a[2].href = V.meta;
         f.childNodes[1].textContent = f.childNodes[1].textContent.replace(/updated [^|]*\|/, 'updated ' + V.date + ' |');
       }, 500);
