@@ -1001,6 +1001,8 @@ Object.values(P).forEach((p) => {
   });
 
   var SKIP = { 'index': 1, '2026-student-projects': 1, 'quest-board': 1, 'monsoon-tigers': 1, 'soundwalk': 1 };
+  /* the preview's stand-in home and team pages don't exist in this form on the course site, so they reference nothing */
+  ['index', '2026-student-projects', 'quest-board', 'monsoon-tigers'].forEach(function (k) { if (P[k]) P[k].stub = true; });
   var seg = decodeURIComponent(location.pathname.replace(/\/+$/, '').split('/').pop() || '');
   var route = null;
   if (seg === 'soundwalk-rameswaram-srikurmam-puri') route = { page: 'soundwalk' };
@@ -1045,7 +1047,7 @@ Object.values(P).forEach((p) => {
   function whenLoaded(el) { var ok = false; el.onload = el.onerror = function () { if (!ok) { ok = true; ready(); } }; }
   link('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&display=swap');
   if (needMap) link('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css');
-  whenLoaded(link(BASE + 'skin/skin.css?v=1796715972344', 'mt-skin-css'));
+  whenLoaded(link(BASE + 'skin/skin.css?v=1796716043472', 'mt-skin-css'));
   if (needMap) whenLoaded(script('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js'));
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', ready); else ready();
   setTimeout(function () { if (window.__mtSkinOK === undefined) fail(new Error('timeout')); }, 30000);
