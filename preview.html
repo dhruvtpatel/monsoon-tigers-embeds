@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HAA 81: Art of Monsoon Asia (local preview)</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="preview/scalar.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+</head>
+<body>
+<script src="preview/content-media.js"></script>
+<script src="preview/content-media-patch.js"></script>
+<script src="preview/content-pages.js"></script>
+<script src="preview/content-puri.js"></script>
+<script src="preview/content-finish.js"></script>
+<script src="preview/scalar.js"></script>
+<script src="preview/sig.js"></script>
+<script>
+addEventListener("message", async (e) => { const m = e.data || {}; if (m.cmd !== "sig") return; if (location.hash !== m.hash) { location.hash = m.hash; await new Promise((r) => setTimeout(r, 700)); }
+  const root = document.querySelector("#main > article.page"); const sig = await MTSIG(root); e.source.postMessage({ cmd: "sig", id: m.id, sig }, "*"); });
+</script>
+</body>
+</html>
