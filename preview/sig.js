@@ -26,6 +26,6 @@ window.MTSIG = async function (root) {
     }
   };
   walk(root);
-  const bg = document.querySelector(root.closest('#mtw') ? '#mtw #bg' : '#bg'); const bs = getComputedStyle(bg);
+  const bg = root.getRootNode().querySelector('#bg'); const bs = getComputedStyle(bg);
   return { n: out.length, rootBox: [q(R.left), q(R.top + scrollY), q(R.width), q(R.height)].join(','), bg: bs.backgroundImage.split('/').pop() + ' ' + bs.filter + ' ' + bs.backgroundColor, els: out };
 };

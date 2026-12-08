@@ -18,7 +18,7 @@
   }
   window.MTCMP = async function (hash, opt) {
     opt = opt || {};
-    const [a, b] = await Promise.all([mockSig(hash), (opt.win || window).MTSIG((opt.win || window).document.querySelector('#mtw #main > article.page'))]);
+    const [a, b] = await Promise.all([mockSig(hash), (opt.win || window).MTSIG(((opt.win || window).document.querySelector('#mtw').shadowRoot).querySelector('#main > article.page'))]);
     const out = { mock: a.n, live: b.n, rootBox: a.rootBox === b.rootBox ? 'same' : a.rootBox + ' vs ' + b.rootBox, bg: a.bg === b.bg ? 'same' : a.bg + ' VS ' + b.bg, diffs: [] };
     const F = ['k', 't', 'box', 'font', 'col', 'sp', 'bd', 'misc'];
     for (let i = 0; i < Math.max(a.n, b.n) && out.diffs.length < (opt.max || 40); i++) {
