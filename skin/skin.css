@@ -1,5 +1,5 @@
 /* Monsoon Tigers skin: the local preview's stylesheet, scoped to #mtw. Built by build-skin.js. */
-body>article.page,body>.bg_screen{display:none!important}
+body>article,body>.bg_screen{display:none!important}
 #mtw :where(:not(.leaflet-container,.leaflet-container *)){all:revert}
 #mtw #hdr,#mtw #toc{display:none!important}
 /* Local mimic of Scalar 2 "Cantaloupe" interface, as used by the HAA 81 book */

@@ -1030,7 +1030,7 @@ Object.values(P).forEach((p) => {
   };
   MT.version = function () {
     var v = { vurl: location.href.split(/[?#]/)[0], all: location.href.split(/[?#]/)[0] + '.versions', meta: location.href.split(/[?#]/)[0] + '.meta' };
-    var c = d.querySelector('body > article.page #scalar-credit');
+    var c = d.querySelector('body > article #scalar-credit');
     if (c) {
       var t = c.textContent.match(/Version (\d+) of this \w+, updated ([\d/]+)/); if (t) { v.n = t[1]; v.date = t[2]; }
       var a = c.querySelectorAll('a'); if (a[0]) v.vurl = a[0].href; if (a[1]) v.all = a[1].href; if (a[2]) v.meta = a[2].href;
@@ -1047,7 +1047,7 @@ Object.values(P).forEach((p) => {
   function whenLoaded(el) { var ok = false; el.onload = el.onerror = function () { if (!ok) { ok = true; ready(); } }; }
   link('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&display=swap');
   if (needMap) link('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css');
-  whenLoaded(link(BASE + 'skin/skin.css?v=1796716043472', 'mt-skin-css'));
+  whenLoaded(link(BASE + 'skin/skin.css?v=1796716178135', 'mt-skin-css'));
   if (needMap) whenLoaded(script('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js'));
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', ready); else ready();
   setTimeout(function () { if (window.__mtSkinOK === undefined) fail(new Error('timeout')); }, 30000);
@@ -1059,7 +1059,7 @@ Object.values(P).forEach((p) => {
    annotations, widgets (map, timeline, visualization, carousel, cards, glossary, audio). */
 (() => {
 const P = window.PAGES, M = window.MEDIA, T = window.TERMS;
-const __w = document.createElement('div'); __w.id = 'mtw'; const __art = document.querySelector('body > article.page'); __art.parentNode.insertBefore(__w, __art.nextSibling);
+const __w = document.createElement('div'); __w.id = 'mtw'; const __art = document.querySelector('body > article'); __art.parentNode.insertBefore(__w, __art.nextSibling);
 const $ = (s, r = __w) => r.querySelector(s), $$ = (s, r = __w) => [...r.querySelectorAll(s)];
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const BOOK = 'HAA 81: Art of Monsoon Asia', HOME = 'monsoon-tigers';
@@ -1349,6 +1349,14 @@ MT.render = (r) => { if (r.media) renderMedia(r.media); else renderPage(r.page);
 })();
 
       MT.render(route); MT.fixLinks(d.getElementById('mtw'));
+      /* Scalar writes its version line late; copy it into the footer when it appears */
+      var tries = 0, iv = setInterval(function () {
+        if (++tries > 60) return clearInterval(iv);
+        if (!d.querySelector('body > article #scalar-credit')) return;
+        clearInterval(iv); var V = MT.version(), f = d.querySelector('#mtw .versionfoot > div'); if (!f || !V.n) return;
+        var a = f.querySelectorAll('a'); a[0].textContent = 'Version ' + V.n; a[0].href = V.vurl; a[1].href = V.all; a[2].href = V.meta;
+        f.childNodes[1].textContent = f.childNodes[1].textContent.replace(/updated [^|]*\|/, 'updated ' + V.date + ' |');
+      }, 500);
       d.documentElement.classList.add('mt-skinned');
       window.__mtSkinOK = true; release();
     } catch (e) { fail(e); }
