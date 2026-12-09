@@ -67,11 +67,11 @@ pg(PU, { title: 'Jagannatha Temple, Puri', layout: 'image-header', header: 'pu-t
 <x-sail items="konark-sun-temple|Sail up the coast to Konark;sri-kurmanatha-swamy-temple-srikurmam|Sail south to Srikurmam;shore-temple-mamallapuram|Sail south to Mamallapuram;ramanathaswamy-temple-rameswaram|Sail south to Rameswaram;mt-trincomalee|Sail south to Trincomalee;prambanan-temple-java|Sail east to Java, then trek inland to Prambanan;monsoon-tigers|Back to the map|back"></x-sail>
 ${S(src.kulke78, src.kulke81, src.starza, src.cult, src.eck, src.odr07, src.snana)}` });
 
-pg('puri-history', { title: 'Puri: History', type: 'path', parent: PU, media: 'pu-dol-mandapa', desc: `A timeline of the Jagannatha temple, from the forest legend to the bathing festival today.`,
+pg('puri-history', { title: 'Puri: History', type: 'path', parent: PU, media: 'pu-dol-mandapa', desc: `A timeline of the Jagannatha temple.`,
   path: ['pu-h-sabara', 'pu-h-chodaganga', 'pu-h-1198', 'pu-h-1230', 'pu-h-1568', 'pu-h-aruna', 'pu-h-1806', 'pu-h-engraving', 'pu-h-paintings', 'pu-h-1890s', 'pu-h-2015', 'pu-h-2022'],
   meta: { 'dcterms:temporal': '1100 - 2022', 'dcterms:coverage': CO, 'dcterms:spatial': 'Puri' },
-  body: `<p>The Eastern Ganga kings began the temple in the 12th century and made its god their sovereign in the 13th. By the 19th century, the Ratha Yatra had become one of the best-known festivals in India, printed in European books and painted for pilgrims. Click any point on the timeline to open it.</p>
-<x-widget type="audio-inline" s="rec-odia" cap="A canto of Upendra Bhanja's Odia Rama poem Baidehisha Bilasa, sung in 2017. Odia devotional poetry of this kind was performed in Puri's temple culture."></x-widget>
+  body: `<p>The Eastern Ganga kings began the temple around the 12th century and made its god their sovereign in the 13th century. By the 19th century, the Ratha Yatra had become one of the best-known festivals in India, so much so that it was printed in several dozen European books and turned into paintings for pilgrims.</p>
+<x-widget type="audio-inline" s="rec-odia" cap="A canto of Upendra Bhanja's Odia Rama poem Baidehisha Bilasa, sung in 2017. Odia devotional poetry of this kind was performed in Puri's temple culture, according to the priest we talked to."></x-widget>
 <x-widget type="timeline" nodes="puri-history*" cap="Puri, legend to 2022."></x-widget>${S(src.kulke78, src.kulke81, src.kulke74, src.starza, src.cassels, src.odr07)}` });
 pg('pu-h-sabara', { title: 'Before the temple: Nila Madhava and the Sabaras (legend)', parent: 'puri-history', media: 'pu-kantilo', tags: ['vishnu'],
   desc: `In the origin legend, a Sabara chief named Viswavasu worships the god in the forest before a king brings him to Puri.`,

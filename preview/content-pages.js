@@ -306,12 +306,12 @@ const skSrc = {
   acm: `Ramanuja, bronze, Vijayanagara period, 15th century, Asian Civilisations Museum, Singapore, 1994-00519`,
 };
 page(SK, { title: 'Sri Kurmanatha Swamy Temple, Srikurmam', header: 'sk-vimana-side', layout: 'image-header',
-  desc: `A temple to Vishnu as Kurma, the tortoise who held up the mountain at the churning of the ocean, on the old Kalinga coast of the Bay of Bengal.`,
+  desc: `A temple honoring Vishnu as Kurma, the tortoise who held up the mountain at the churning of the ocean.`,
   path: ['srikurmam-history', 'srikurmam-geography-and-water', 'srikurmam-gallery-tour', 'srikurmam-temple-design', 'srikurmam-visual-glossary'],
   tags: ['kurma', 'churning-of-the-ocean', 'vishnu', 'coastal', 'bay-of-bengal', 'eastern-ganga'],
   meta: { 'dcterms:temporal': '1077 - 1300', 'dcterms:date': 'Flourishing by the late 11th c.; inscriptions 11th-19th c.', 'dcterms:coverage': COAST.sk, 'dcterms:spatial': 'Srikurmam, Srikakulam district, Andhra Pradesh (historical Kalinga)' },
-  body: `${lede(`Srikurmam's god was renamed. The image now worshipped as Kurma, the tortoise avatar of Vishnu, was likely first worshipped as a Shaiva deity. Ramanuja's followers remembered finding it in Shaiva worship before the teacher declared it Kurma, and the temple's inscriptions still call the god Kurmeshvara, a name in the form usually given to Shiva. The change took hold under the Eastern Ganga king Anantavarman Chodaganga, in the late 11th and 12th centuries, when the shrine became a temple to Vishnu's tortoise.`)}
-<p>In the same decades, Khmer sculptors carved Kurma at the base of the churning relief at Angkor Wat, around 1113-50, shown in a Nov. 17 lecture. Neither site copied the other. Each put a shared Puranic story to its own use: Angkor as a king's narrative relief, Srikurmam as a regional dynasty's renaming of a local stone god.</p>
+  body: `${lede(`From our research, the tortoise at Srikurmam was likely not the temple's first god. Ramanuja's followers remembered finding the image worshipped as a Shaiva deity before the teacher declared it Kurma, and the temple's inscriptions still call it Kurmeshvara, a name in the form usually given to Shiva. Under the Eastern Ganga king Anantavarman Chodaganga, in the late 11th and 12th centuries, the shrine became a temple to Vishnu's tortoise avatar.`)}
+<p>Kurma also anchors the churning relief at Angkor Wat, carved around 1113-50 and what we show in class on Nov. 17. The two sites, however, don't copy each other, and instead share a Puranic story, with Angkor as a royal narrative relief and Srikurmam as a regional dynasty's renaming of a local stone god.</p>
 
 <x-widget type="map" nodes="srikurmam-geography-and-water*" cap="Places tied to Srikurmam by the coast, its kings and its myth."></x-widget>
 <h3>Explore</h3><x-widget type="cards" items="srikurmam-history,srikurmam-geography-and-water,srikurmam-gallery-tour,srikurmam-temple-design,srikurmam-visual-glossary"></x-widget>
@@ -320,11 +320,11 @@ page(SK, { title: 'Sri Kurmanatha Swamy Temple, Srikurmam', header: 'sk-vimana-s
 ${src(skSrc.mukherjee, skSrc.kumari, skSrc.hultzsch, skSrc.sastri, skSrc.kulke78, skSrc.sundaram, skSrc.naidu, skSrc.dc, skSrc.mannikka, rmSrc.bes)}` });
 
 page('srikurmam-history', { title: 'Srikurmam: History', type: 'path', parent: SK, media: 'sk-court',
-  desc: `A timeline of the Srikurmam temple, from the Eastern Ganga kings to the Odia inscriptions identified in 2025.`,
+  desc: `A timeline of the Srikurmam temple.`,
   path: ['sk-h-chodaganga', 'sk-h-ramanuja', 'sk-h-angkor', 'sk-h-chalukya', 'sk-h-1281', 'sk-h-1349', 'sk-h-1353', 'sk-h-1463', 'sk-h-1604', 'sk-h-1990', 'sk-h-hudhud', 'sk-h-2017', 'sk-h-2025'],
   meta: { 'dcterms:temporal': '1077 - 2025', 'dcterms:coverage': COAST.sk, 'dcterms:spatial': 'Srikurmam' },
-  body: `<p>Much of Srikurmam's history is carved into its pillars, so most of the dates on this timeline come from the stone itself. It runs from Anantavarman Chodaganga to the present.</p>
-<x-widget type="audio-inline" s="chant-srikurmam" cap="Tyagaraja's Telugu kriti to Rama, another of Vishnu's avatars, chosen as Vaishnava devotional music from the Telugu tradition."></x-widget>
+  body: `<p>Much of Srikurmam's history is carved into its pillars, so most of the dates on this timeline come from the stone itself.</p>
+<x-widget type="audio-inline" s="chant-srikurmam" cap="Tyagaraja's Telugu kriti to Rama, another of Vishnu's avatars."></x-widget>
 <x-widget type="timeline" nodes="srikurmam-history*" cap="Srikurmam, 1077-2025."></x-widget>${src(skSrc.naidu, skSrc.rang, skSrc.sastri, skSrc.dc, skSrc.hultzsch, skSrc.mukherjee)}` });
 page('sk-h-chodaganga', { title: '1077-1150: Anantavarman Chodaganga', parent: 'srikurmam-history', media: 'sk-vimana-cc0', tags: ['eastern-ganga', 'vishnu'],
   desc: `The Eastern Ganga king rules the Kalinga coast and repairs the Kurma temple.`,
