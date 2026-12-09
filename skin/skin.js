@@ -1055,7 +1055,7 @@ Object.values(P).forEach((p) => {
   link('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&display=swap');
   var css = { skin: '', leaflet: '' };
   function getCss(url, key) { fetch(url).then(function (r) { return r.text(); }).then(function (t) { css[key] = t; ready(); }, function () { ready(); }); }
-  getCss(BASE + 'skin/skin.css?v=1796788707556', 'skin');
+  getCss(BASE + 'skin/skin.css?v=1796788983695', 'skin');
   if (needMap) { pending++; getCss('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css', 'leaflet'); }
   if (needMap) whenLoaded(script('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js'));
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', ready); else ready();
