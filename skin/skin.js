@@ -389,7 +389,7 @@ const rmSrc = {
   fergusson: `James Fergusson, <em>History of Indian and Eastern Architecture</em>, rev. James Burgess and R. Phene Spiers, vol. 1 (London: John Murray, 1910), 380-85`,
   valentia: `George Annesley, Viscount Valentia, <em>Voyages and Travels to India, Ceylon, the Red Sea, Abyssinia, and Egypt</em>, vol. 1 (London: William Miller, 1809), 338-45`,
   nasa: `NASA Earth Observatory / JPL, "Adam's Bridge, India-Sri Lanka," ASTER image, March 25, 2020`,
-  hindu64: `T. Ramakrishnan, "The Haunting Dhanushkodi Cyclone of 1964," <em>The Hindu</em>, December 2023 [exact date and URL to add], quoting <em>The Hindu</em>, December 27, 1964`,
+  hindu64: `T. Ramakrishnan, "The Haunting Dhanushkodi Cyclone of 1964," <em>The Hindu</em>, December 21, 2023, quoting <em>The Hindu</em>, December 27, 1964`,
   tevaram: `Tirugnanasambandar and Tirunavukkarasar (Appar), Tevaram hymns to Ramanathaswamy at Rameswaram, 7th century`,
   setu: `<em>Setu Mahatmya</em>, Skanda Purana, Brahma Khanda`,
   eck: `Diana L. Eck, <em>India: A Sacred Geography</em> (New York: Harmony Books, 2012), chaps. 1, 4 and 5`,
@@ -577,7 +577,7 @@ const skSrc = {
   donaldson: `Thomas E. Donaldson, <em>Hindu Temple Art of Orissa</em>, 3 vols. (Leiden: Brill, 1985-87)`,
   ramesan: `N. Ramesan, ed., <em>Temple Inscriptions of Andhra Pradesh</em>, vol. 1, <em>Srikakulam District</em> (Hyderabad: Government of Andhra Pradesh, 1980)`,
   behera: `Karuna Sagar Behera, <em>Konark: The Black Pagoda</em> (New Delhi: Publications Division, 2005)`,
-  hindu14: `"Stamps on Arasavilli, Srikurmam Temples Released," <em>The Hindu</em>, December 30, 2014 [unverified; cited by Wikipedia]`,
+  hindu14: `"Stamps on Arasavilli, Srikurmam Temples Released," <em>The Hindu</em>, April 12, 2013`,
   kumari: `M. Krishna Kumari, <em>Social and Cultural Life in Medieval Andhra</em> (New Delhi: Discovery, 1990), 48`,
   mukherjee: `Prabhat Mukherjee, <em>The History of Medieval Vaishnavism in Orissa</em> (Calcutta: R. Chatterjee, 1940), 28, summarizing the <em>Prapannamrita</em>, canto 115`,
   sundaram: `K. Sundaram, <em>The Simhachalam Temple</em> (Waltair: Simhachalam Devasthanam, 1969)`,
@@ -812,8 +812,8 @@ const src = {
   starza: `O. M. Starza, <em>The Jagannatha Temple at Puri: Its Architecture, Art and Cult</em>, Studies in South Asian Culture 15 (Leiden: Brill, 1993)`,
   eck: `Diana L. Eck, <em>India: A Sacred Geography</em> (New York: Harmony Books, 2012), chap. 1`,
   mukherjee: `Prabhat Mukherjee, <em>The History of Medieval Vaishnavism in Orissa</em> (Calcutta: R. Chatterjee, 1940)`,
-  odr07: `"The Legend of Nila Madhava," <em>Orissa Review</em>, June-July 2007, 80-84 [government magazine; article title to confirm]`,
-  snana: `"Devasnana Purnima: The Divine Bath," Sambad English, 2024 [news report on Snana Yatra; date to confirm]`,
+  odr07: `Dina Krishna Joshi, "Lord Jagannath: The Tribal Deity," <em>Orissa Review</em>, June-July 2007, 80-84`,
+  snana: `"Devasnana Purnima: The Divine Bath," <em>Sambad English</em>, June 20, 2016`,
   behera: `Karuna Sagar Behera, <em>Konark: The Black Pagoda</em> (New Delhi: Publications Division, 2005)`,
   lacma: `Los Angeles County Museum of Art, "Jagannatha, Balabhadra, and Subhadra in the Jagannatha Temple," M.82.107`,
   narendra: `Incredible India (Ministry of Tourism), "Narendra Pokhari," accessed December 2026`,
@@ -1061,7 +1061,7 @@ Object.values(P).forEach((p) => {
   link('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&display=swap');
   var css = { skin: '', leaflet: '' };
   function getCss(url, key) { fetch(url).then(function (r) { return r.text(); }).then(function (t) { css[key] = t; ready(); }, function () { ready(); }); }
-  getCss(BASE + 'skin/skin.css?v=1796843251862', 'skin');
+  getCss(BASE + 'skin/skin.css?v=1796844161136', 'skin');
   if (needMap) { pending++; getCss('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css', 'leaflet'); }
   if (needMap) whenLoaded(script('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js'));
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', ready); else ready();
