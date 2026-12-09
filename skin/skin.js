@@ -448,7 +448,7 @@ page('rm-h-dutch', { title: '17th-18th century: Kings, pilgrims and Dutch mercha
 page('rm-h-third-corridor', { title: '1763-1795: The third corridor', parent: 'rameswaram-history', media: 'corridor3', tags: ['corridor', 'setupati'],
   desc: `The outermost corridor, with about 1,200 pillars, is completed under Muthuramalinga Setupati.`,
   meta: { 'dcterms:temporal': '1763 - 1795', 'dcterms:date': 'r. 1763-1795', 'dcterms:coverage': COAST.rm, 'dcterms:spatial': 'Third prakara, Ramanathaswamy Temple' },
-  body: `<x-media s="corridor3" size="full" cap="desc"></x-media><p>The third and outermost corridor was completed under Muthuramalinga Setupati, who ruled from 1763 to 1795. It has roughly 1,200 pillars and is widely described as the longest temple corridor in the world.</p>${unc(`No source measures the corridor against other temples. Fergusson's figure of about 4,000 feet covers all the corridors combined.`)}${conn(LK('rm-d-corridors', 'Temple design: The corridors'), LK('sk-d-tortoises', "Srikurmam's pillared walkway"))}${src(rmSrc.fergusson, rmSrc.bes, rmSrc.branfoot)}` });
+  body: `<x-media s="corridor3" size="full" cap="desc"></x-media><p>The third and outermost corridor was completed under Muthuramalinga Setupati, who ruled from 1763 to 1795. It has roughly 1,200 pillars and is widely described as the longest temple corridor in the world.</p>${conn(LK('rm-d-corridors', 'Temple design: The corridors'), LK('sk-d-tortoises', "Srikurmam's pillared walkway"))}${src(rmSrc.fergusson, rmSrc.bes, rmSrc.branfoot)}` });
 page('rm-h-1809', { title: '1809: Henry Salt draws the gateway', parent: 'rameswaram-history', media: 'rm-salt-1809', tags: ['travellers-views', 'gopuram'],
   desc: `Henry Salt, traveling with Viscount Valentia, publishes a view of the temple's gateway tower.`,
   meta: { 'dcterms:temporal': '1809', 'dcterms:date': '1809', 'dcterms:coverage': COAST.rm, 'dcterms:spatial': 'Rameswaram ("Ramisseram")' },
@@ -1061,7 +1061,7 @@ Object.values(P).forEach((p) => {
   link('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&display=swap');
   var css = { skin: '', leaflet: '' };
   function getCss(url, key) { fetch(url).then(function (r) { return r.text(); }).then(function (t) { css[key] = t; ready(); }, function () { ready(); }); }
-  getCss(BASE + 'skin/skin.css?v=1796843157900', 'skin');
+  getCss(BASE + 'skin/skin.css?v=1796843251862', 'skin');
   if (needMap) { pending++; getCss('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css', 'leaflet'); }
   if (needMap) whenLoaded(script('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js'));
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', ready); else ready();
