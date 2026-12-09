@@ -191,5 +191,5 @@ T.forEach(([m, t, c], i) => pg('pu-t' + String(i + 1).padStart(2, '0'), { title:
   meta: { 'dcterms:temporal': window.MEDIA[m].temporal || '2022', 'dcterms:coverage': (window.MEDIA[m].coverage || CO).replace(/\s/g, ''), 'dcterms:spatial': window.MEDIA[m].spatial || 'Puri' }, body: `<p>${c}</p>` }));
 pg('puri-visual-glossary', { title: 'Puri: Visual glossary', parent: PU, media: 'pu-kalighat-cleveland', desc: `Key terms for Puri, each a tag with its images.`,
   meta: { 'dcterms:temporal': '1136 - 2022', 'dcterms:coverage': CO, 'dcterms:spatial': 'Puri' },
-  body: `<p>Each term is a tag page with a definition, and the widget gathers every image tagged with it.</p><x-widget type="glossary" terms="vishnu,eastern-ganga,wells,tank,tirtha,pilgrimage,coastal,bay-of-bengal,travellers-views"></x-widget>` });
+  body: `<x-widget type="glossary" terms="vishnu,eastern-ganga,wells,tank,tirtha,pilgrimage,coastal,bay-of-bengal,travellers-views"></x-widget>` });
 })();

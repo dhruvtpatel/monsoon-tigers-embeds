@@ -626,7 +626,7 @@ RMTOUR.forEach(([m, t, c], i) => page('rm-t' + String(i + 1).padStart(2, '0'), {
 
 page('rameswaram-visual-glossary', { title: 'Rameswaram: Visual glossary', parent: RM, media: 'rm-floating-stone', desc: `Key terms for Rameswaram, each a tag with its images gathered under the definition.`,
   meta: { 'dcterms:temporal': '600 - 2020', 'dcterms:coverage': COAST.rm, 'dcterms:spatial': 'Rameswaram' },
-  body: `<p>Each term is a tag page with a definition, and the widget gathers every image tagged with it.</p><x-widget type="glossary" terms="tirtha,wells,tank,linga,shiva,corridor,gopuram,setupati,donor,ramayana,pilgrimage,cyclone,coastal,travellers-views"></x-widget>` });
+  body: `<x-widget type="glossary" terms="tirtha,wells,tank,linga,shiva,corridor,gopuram,setupati,donor,ramayana,pilgrimage,cyclone,coastal,travellers-views"></x-widget>` });
 
 /* ============================================================================
    SRIKURMAM
@@ -809,7 +809,7 @@ SKTOUR.forEach(([m, t, c], i) => page('sk-t' + String(i + 1).padStart(2, '0'), {
   meta: { 'dcterms:temporal': window.MEDIA[m].temporal || '2021', 'dcterms:coverage': (window.MEDIA[m].coverage || COAST.sk).replace(/\s/g, ''), 'dcterms:spatial': window.MEDIA[m].spatial || 'Srikurmam' }, body: `<p>${c}</p>` }));
 page('srikurmam-visual-glossary', { title: 'Srikurmam: Visual glossary', parent: SK, media: 'sk-kurma-statue', desc: `Key terms for Srikurmam, each a tag with its images.`,
   meta: { 'dcterms:temporal': '1077 - 2025', 'dcterms:coverage': COAST.sk, 'dcterms:spatial': 'Srikurmam' },
-  body: `<p>Each term is a tag page with a definition, and the widget gathers every image tagged with it.</p><x-widget type="glossary" terms="kurma,churning-of-the-ocean,vishnu,shiva,vimana,flag-post,inscription,eastern-ganga,tank,tirtha,corridor,coastal,bay-of-bengal"></x-widget>` });
+  body: `<x-widget type="glossary" terms="kurma,churning-of-the-ocean,vishnu,shiva,vimana,flag-post,inscription,eastern-ganga,tank,tirtha,corridor,coastal,bay-of-bengal"></x-widget>` });
 
 /* ============================== CROSS-TEMPLE TOURS ============================== */
 page('tour-water', { title: 'Tour: Water and tanks', type: 'path', parent: 'monsoon-tigers', media: 'rm-lakshmana-tank', desc: `Sea baths, wells and tanks, from Rameswaram to Puri.`,
@@ -1052,7 +1052,7 @@ T.forEach(([m, t, c], i) => pg('pu-t' + String(i + 1).padStart(2, '0'), { title:
   meta: { 'dcterms:temporal': window.MEDIA[m].temporal || '2022', 'dcterms:coverage': (window.MEDIA[m].coverage || CO).replace(/\s/g, ''), 'dcterms:spatial': window.MEDIA[m].spatial || 'Puri' }, body: `<p>${c}</p>` }));
 pg('puri-visual-glossary', { title: 'Puri: Visual glossary', parent: PU, media: 'pu-kalighat-cleveland', desc: `Key terms for Puri, each a tag with its images.`,
   meta: { 'dcterms:temporal': '1136 - 2022', 'dcterms:coverage': CO, 'dcterms:spatial': 'Puri' },
-  body: `<p>Each term is a tag page with a definition, and the widget gathers every image tagged with it.</p><x-widget type="glossary" terms="vishnu,eastern-ganga,wells,tank,tirtha,pilgrimage,coastal,bay-of-bengal,travellers-views"></x-widget>` });
+  body: `<x-widget type="glossary" terms="vishnu,eastern-ganga,wells,tank,tirtha,pilgrimage,coastal,bay-of-bengal,travellers-views"></x-widget>` });
 })();
 
 }
@@ -1173,7 +1173,7 @@ Object.values(P).forEach((p) => {
   link('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&display=swap');
   var css = { skin: '', leaflet: '' };
   function getCss(url, key) { fetch(url).then(function (r) { return r.text(); }).then(function (t) { css[key] = t; ready(); }, function () { ready(); }); }
-  getCss(BASE + 'skin/skin.css?v=1796857019176', 'skin');
+  getCss(BASE + 'skin/skin.css?v=1796857312443', 'skin');
   if (needMap) { pending++; getCss('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css', 'leaflet'); }
   if (needMap) whenLoaded(script('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js'));
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', ready); else ready();
