@@ -35,14 +35,15 @@ const src = {
   behera: `Karuna Sagar Behera, <em>Konark: The Black Pagoda</em> (New Delhi: Publications Division, 2005)`,
   lacma: `Los Angeles County Museum of Art, "Jagannatha, Balabhadra, and Subhadra in the Jagannatha Temple," M.82.107`,
   narendra: `Incredible India (Ministry of Tourism), "Narendra Pokhari," accessed December 2026`,
+  sutton: `Amos Sutton, <em>A Narrative of the Mission to Orissa, the Site of the Temple of Jugurnath</em> (Boston: David Marks for the Free-will Baptist Connexion, 1833), via Internet Archive`,
 };
 pg(PU, { title: 'Jagannatha Temple, Puri', layout: 'image-header', header: 'pu-temple-night',
   desc: `A temple to Jagannatha, a form of Vishnu, on the Odisha coast of the Bay of Bengal.`,
   path: ['puri-history', 'puri-geography-and-water', 'puri-gallery-tour', 'puri-temple-design', 'puri-visual-glossary'],
   tags: ['vishnu', 'eastern-ganga', 'pilgrimage', 'coastal', 'bay-of-bengal', 'wells'],
   meta: { 'dcterms:temporal': '1136 - 1230', 'dcterms:date': 'Begun under Chodaganga, 12th c.; Jagannatha made state god 1230', 'dcterms:coverage': CO, 'dcterms:spatial': 'Puri, Odisha' },
-  body: `${lede(`Jagannatha's story begins in the forest. According to the temple's legend, a Sabara chief named Viswavasu worshipped the god in secret as Nila Madhava before a king brought him to Puri. By 1230, the Eastern Ganga king Anangabhima III had dedicated his kingdom to Jagannatha and ruled as the god's deputy, a shift the historian Hermann Kulke traces in detail.`)}
-<p>Water sets the temple's calendar. Each June, priests bathe the three wooden gods in public with 108 pots drawn from a single well. The gods are then said to fall ill and are hidden for about two weeks, so the bath that puts them on display also removes them from view.</p>
+  body: `${lede(`Jagannatha began as a forest god and became the ruler of a kingdom. According to the temple's legend, the Sabara (tribal) chief Viswavasu worshipped him in secret as Nila Madhava until a king brought him to Puri. By 1230, the Eastern Ganga king Anangabhima III had dedicated his kingdom to Jagannatha and ruled as the god's deputy, a shift the historian Hermann Kulke traces in detail.`)}
+<p>Water rites still decide when this royal god can be seen. Each June, priests bathe the three wooden gods in public with 108 pots drawn from a single well. The gods are then said to fall ill and are hidden for about two weeks, so the bath that puts them on display also takes them out of view.</p>
 <x-widget type="map" nodes="puri-geography-and-water*" cap="Places tied to Puri by water and by its kings."></x-widget>
 <h3>Explore</h3><x-widget type="cards" items="puri-history,puri-geography-and-water,puri-gallery-tour,puri-temple-design,puri-visual-glossary"></x-widget>
 <h3>Where to next?</h3>
@@ -75,10 +76,10 @@ pg('pu-h-aruna', { title: '18th century: The Aruna pillar arrives from Konark', 
   desc: `The pillar of Aruna, the sun god's charioteer, is moved from Konark to stand before Puri's main gate.`,
   meta: { 'dcterms:temporal': '1700 - 1799', 'dcterms:date': '18th century', 'dcterms:coverage': CO, 'dcterms:spatial': 'Main gate, Jagannatha Temple' },
   body: `<x-media s="pu-aruna-pillar" size="small" align="right" cap="desc"></x-media><p>After worship at Konark ended, the Aruna pillar was carried about 35 kilometers up the coast to Puri. It now stands before the Lion Gate, the temple's main entrance. The team's Konark entry covers the move.</p><div class="clear"></div>${CN(X('18th-century-the-aruna-pillar-moves-to-puri', 'Konark: the Aruna pillar moves to Puri'))}${S(src.behera)}` });
-pg('pu-h-engraving', { title: '19th century: The chariot festival in print', parent: 'puri-history', media: 'pu-engraving', tags: ['travellers-views', 'pilgrimage'],
-  desc: `European books print engravings of the Ratha Yatra for readers abroad.`,
-  meta: { 'dcterms:temporal': '1800 - 1899', 'dcterms:date': '19th century', 'dcterms:coverage': CO, 'dcterms:spatial': 'Bada Danda, Puri' },
-  body: `<x-media s="pu-engraving" size="medium" cap="desc"></x-media><p>The Ratha Yatra drew heavy attention from British missionaries and writers in the 19th century. Their accounts of the chariots gave English the word "juggernaut," from Jagannatha. Engravings like this one circulated with those accounts and shaped how readers abroad pictured the festival.</p>${CN(L('pu-d-ratha', 'Ratha Yatra'), L('rm-h-1841', 'Rameswaram: a procession in 1841'))}${S(src.starza)}` });
+pg('pu-h-engraving', { title: '1833: The chariot festival in a missionary book', parent: 'puri-history', media: 'pu-engraving', tags: ['travellers-views', 'pilgrimage'],
+  desc: `A missionary book prints the Ratha Yatra for readers abroad.`,
+  meta: { 'dcterms:temporal': '1833', 'dcterms:date': '1833', 'dcterms:coverage': CO, 'dcterms:spatial': 'Bada Danda, Puri' },
+  body: `<x-media s="pu-engraving" size="medium" cap="desc"></x-media><p>The Ratha Yatra drew heavy attention from British missionaries and writers in the 19th century. Their accounts helped make "juggernaut," from Jagannatha, an English word for an unstoppable force. This plate comes from one of those accounts, Amos Sutton's <em>A Narrative of the Mission to Orissa</em>, published in Boston in 1833 for the General Baptist mission. Pictures like it shaped how readers abroad imagined the festival.</p>${CN(L('pu-d-ratha', 'Ratha Yatra'), L('rm-h-1841', 'Rameswaram: a procession in 1841'))}${S(src.sutton, src.starza)}` });
 pg('pu-h-paintings', { title: 'c. 1875-1910: Paintings for pilgrims', parent: 'puri-history', media: 'pu-wellcome', tags: ['pilgrimage', 'vishnu'],
   desc: `Painters in Puri and Calcutta make images of the temple and the three gods for pilgrims to take home.`,
   meta: { 'dcterms:temporal': '1875 - 1910', 'dcterms:coverage': CO, 'dcterms:spatial': 'Puri and Calcutta' },
@@ -123,7 +124,7 @@ ${CN(L('rm-d-tirthas', 'Rameswaram: the 22 wells'), L('rm-h-1883', "Rameswaram: 
 pg('pu-d-gods', { title: 'Three wooden gods', parent: 'puri-temple-design', media: 'pu-kalighat-cleveland', tags: ['vishnu'],
   desc: `Jagannatha, his brother Balabhadra and his sister Subhadra are carved from wood, with large round eyes and no hands.`,
   meta: { 'dcterms:temporal': '1136 - 2022', 'dcterms:coverage': CO, 'dcterms:spatial': 'Sanctum, Jagannatha Temple' },
-  body: `<x-widget type="carousel" items="pu-kalighat-cleveland,pu-deities-19c" cap="The three gods in a Kalighat painting and a 19th-century painting of the shrine."></x-widget><p>The three images look little like standard sculptures of Vishnu. They are made of wood, with large round eyes and short stumps for arms, and the wooden bodies are replaced in a ceremony called Nabakalebara, held in years with an extra lunar month, usually 12 or 19 years apart. The contributors to Eschmann, Kulke and Tripathi's volume read these features as signs that the cult began outside Sanskrit temple tradition and was later absorbed into it.</p>${CN(L('sk-d-kurma', 'Srikurmam: the Kurma image'))}${S(src.cult, src.starza, src.kulke78)}` });
+  body: `<x-widget type="carousel" items="pu-kalighat-cleveland,pu-deities-19c" cap="The three gods in a Kalighat painting and in a painting held by the British Museum since 1894."></x-widget><p>The three images look little like standard sculptures of Vishnu. They are made of wood, with large round eyes and short stumps for arms, and the wooden bodies are replaced in a ceremony called Nabakalebara, held in years with an extra lunar month, usually 12 or 19 years apart. The contributors to Eschmann, Kulke and Tripathi's volume read these features as signs that the cult began outside Sanskrit temple tradition and was later absorbed into it.</p>${CN(L('sk-d-kurma', 'Srikurmam: the Kurma image'))}${S(src.cult, src.starza, src.kulke78)}` });
 pg('pu-d-ratha', { title: 'Ratha Yatra', parent: 'puri-temple-design', media: 'pu-ratha-yatra', tags: ['pilgrimage', 'vishnu'],
   desc: `Each summer the gods ride large wooden chariots down the Grand Road to the Gundicha Temple.`,
   meta: { 'dcterms:temporal': '2009', 'dcterms:date': 'Yearly; photographed 2009', 'dcterms:coverage': CO, 'dcterms:spatial': 'Bada Danda, Puri' },
@@ -138,12 +139,12 @@ const T = [
   ['pu-temple-wall', 'Inside the walls', `Dozens of smaller shrines fill the compound.`],
   ['pu-temple-tower', 'At the door', `A painted doorkeeper of Vishnu.`],
   ['pu-aruna-pillar', 'A pillar from Konark', `Aruna, the sun god's charioteer, moved here from Konark in the 18th century.`],
-  ['pu-deities-19c', 'The three gods', `Jagannatha, Balabhadra and Subhadra enshrined, in a 19th-century painting.`],
+  ['pu-deities-19c', 'The three gods', `Jagannatha, Balabhadra and Subhadra, in a painting that reached the British Museum in 1894.`],
   ['pu-snana-bedi', 'The bath', `Once a year the gods receive 108 pots of well water in public.`],
   ['pu-snana-crowd', 'The crowd', `Pilgrims outside the temple on the day of the bath, 2007.`],
   ['pu-narendra-tank', 'The tank', `Stand-in images of the gods are rowed here each summer.`],
   ['pu-ratha-yatra', 'The chariots', `Weeks after the bath, the gods ride out.`],
-  ['pu-engraving', 'The festival in print', `A 19th-century engraving of the chariot festival made for European readers.`],
+  ['pu-engraving', 'The festival in print', `The chariot festival in an 1833 missionary book, printed for readers abroad.`],
   ['pu-street-1890s', 'The Grand Road', `The chariot route in the 1890s.`],
   ['pu-gundicha', 'Gundicha Temple', `The end of the route, where the gods stay for about a week.`],
   ['pu-lacma-painting', 'A pilgrim map', `A painting of the whole compound, c. 1875-1900, now at LACMA.`],
