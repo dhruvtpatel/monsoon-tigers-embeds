@@ -186,14 +186,14 @@ window.MEDIA = {
     credit: CC('Greg Willis', 'CC BY-SA 2.0', 'https://commons.wikimedia.org/wiki/File:Lord_Kurma,_avatar_of_Vishnu_(3834888100).jpg'), tags: ['kurma', 'manthana'] },
 
   /* ---------------- sound ---------------- */
-  soundwalk: { kind: 'audio', file: 'soundwalk.mp3', title: 'Soundwalk: from the sea to the sanctum, and up the coast', desc: 'A 3:53 listening track we assembled from three openly licensed recordings: waves, a nadaswaram and thavil performance, and a Sama Veda chant. None was recorded at Rameswaram or Srikurmam; the track follows the order of a pilgrimage, not a field recording.',
+  soundwalk: { kind: 'audio', file: 'soundwalk.mp3', title: 'Soundwalk: from the sea to the sanctum, and up the coast', desc: 'A 3:53 listening track we assembled from three openly licensed recordings: waves, a nadaswaram and thavil performance, and a Sama Veda chant.',
     date: '2026 (assembled)', spatial: 'Rameswaram → Bay of Bengal → Srikurmam', coverage: '9.288106, 79.317282',
     credit: CC('Monsoon Tigers, from Luftrum (CC BY 3.0), Vis M (CC BY 4.0), Puranastudy (CC BY-SA 4.0)', 'CC BY-SA 4.0', '#/sources'), tags: ['sea', 'tirtha'],
     cues: [
-      { s: 0, e: 48, t: 'Agni Tirtham', d: 'Waves. Pilgrims at Rameswaram begin in the sea, east of the temple, before entering. (Recording: Luftrum, "Ocean waves crushing", not Rameswaram.)', img: 'beach', link: 'tirthas' },
-      { s: 48, e: 136, t: 'The corridors', d: 'Nadaswaram and thavil, the double-reed and drum heard at Tamil temple rituals. Imagine the long walk past the Setupati portraits toward the shrine. (Recording: Vis M, at a Tamil temple deeparadhana, not Rameswaram.)', img: 'corridor3', link: 'ramanathaswamy-temple' },
+      { s: 0, e: 48, t: 'Agni Tirtham', d: 'Waves. Pilgrims at Rameswaram begin in the sea, east of the temple, before entering. (Recording: Luftrum, "Ocean waves crushing".)', img: 'beach', link: 'tirthas' },
+      { s: 48, e: 136, t: 'The corridors', d: 'Nadaswaram and thavil, the double-reed and drum heard at Tamil temple rituals. Imagine the long walk past the Setupati portraits toward the shrine. (Recording: Vis M.)', img: 'corridor3', link: 'ramanathaswamy-temple' },
       { s: 136, e: 162, t: 'Up the coast', d: 'The sea again: about 1,100 km of Bay of Bengal coastline lie between Rameswaram and Srikurmam.', img: 'rm-gemini11', link: 'choose-your-path' },
-      { s: 162, e: 233, t: 'Srikurmam', d: 'A Sama Veda chant, as we turn to the temple of the tortoise. (Recording: Puranastudy, not Srikurmam.)', img: 'vimana', link: 'sri-kurmanatha-swamy-temple' } ] },
+      { s: 162, e: 233, t: 'Srikurmam', d: 'A Sama Veda chant, as we turn to the temple of the tortoise. (Recording: Puranastudy.)', img: 'vimana', link: 'sri-kurmanatha-swamy-temple' } ] },
 };
 
 }
@@ -257,7 +257,7 @@ Object.assign(window.MEDIA, {
     credit: { by: 'Jaya Ramamurthy (singer), via Internet Archive "Seventh Thirumurai – Sundarar"', lic: 'Public Domain Mark 1.0', url: 'https://archive.org/details/seventh_thirumurai' },
     tags: ['shiva', 'pilgrimage', 'ramayana'], connects: 'Across the strait: Mannar / Trincomalee (Sri Lanka)' },
   'chant-srikurmam': { kind: 'audio', file: 'tyagaraja-evvare-ramayya.mp3', title: 'Tyagaraja, "Evvare Ramayya Nee Sari" (excerpt)',
-    desc: 'A Telugu Vaishnava kriti by Tyagaraja (1767-1847) to Rama, an avatar of Vishnu like Kurma, in raga Gangeyabhushani. Sung by Ramakrishnan Murthy with R. K. Shriramkumar (violin) and K. Arun Prakash (mridangam). First four minutes. Not recorded at Srikurmam; chosen because Srikurmam is a Telugu-country Vishnu temple.',
+    desc: 'A Telugu Vaishnava kriti by Tyagaraja (1767-1847) to Rama, an avatar of Vishnu like Kurma, in raga Gangeyabhushani. Sung by Ramakrishnan Murthy with R. K. Shriramkumar (violin) and K. Arun Prakash (mridangam). First four minutes.',
     alt: 'Audio recording of a Carnatic song with voice, violin and drum.', date: 'Composition early 19th c.; recording modern', temporal: '1767 - 1847', spatial: 'Telugu Carnatic tradition', coverage: '18.269957,84.006487',
     credit: { by: 'Ramakrishnan Murthy, R. K. Shriramkumar, K. Arun Prakash (posted with the artist\'s permission)', lic: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Evvare_Ramayya_Nee_Sari-Gangeyabhushani-Adi-Tyagaraja~Ramakrishnan_Murthy-R_K_Shriramkumar-K_Arun_Prakash.wav' },
     tags: ['vishnu'], connects: 'Vishnu avatars: Kurma at Srikurmam, Rama at Rameswaram' },
@@ -294,10 +294,10 @@ add('sk-entrance', { file: 'sk-entrance.jpg', title: 'The gateway and the market
 add('sk-matsya', { file: 'sk-matsya.jpg', title: 'Modern statue of Matsya', desc: 'A modern statue of Matsya, the fish avatar, in the temple garden, part of a series of Vishnu\'s ten avatars, 2017.', alt: 'A statue of a crowned four-armed god with a fish tail on a black plinth with a Telugu plaque.', date: '18 February 2017', temporal: '2017', spatial: 'Srikurmam', coverage: SK, credit: { by: 'Rahmanuddin (రహ్మానుద్దీన్)', lic: 'CC BY-SA 4.0', url: R('Matsyavatara') }, tags: ['vishnu', 'kurma'], connects: 'Vishnu\'s water avatars' });
 add('sk-varaha', { file: 'sk-varaha.jpg', title: 'Modern statue of Varaha', desc: 'A modern statue of Varaha, the boar avatar who lifts the earth from the ocean, in the same garden series, 2017.', alt: 'A dark statue of a boar-headed god lifting a small figure, on a black plinth.', date: '18 February 2017', temporal: '2017', spatial: 'Srikurmam', coverage: SK, credit: { by: 'Rahmanuddin (రహ్మానుద్దీన్)', lic: 'CC BY-SA 4.0', url: R('Varahavataram') }, tags: ['vishnu'], connects: 'Shore Temple: the tank and Varaha' });
 /* recordings */
-add('rec-ocean', { kind: 'audio', file: 'ocean.mp3', title: 'Waves (ambient recording)', desc: 'Two minutes of waves breaking. Used in the Agni Tirtham and storm interactives and in the Soundwalk. Not recorded at Rameswaram.', alt: 'Audio recording of ocean waves.', date: 'Modern recording', temporal: '', spatial: 'Unknown coast', coverage: RM, credit: { by: 'Luftrum', lic: 'CC BY 3.0', url: C('Oceanwavescrushing.ogg') }, tags: ['coastal'], connects: 'Agni Tirtham' });
-add('rec-nadaswaram', { kind: 'audio', file: 'nadaswaram.mp3', title: 'Thavil and nadaswaram at a temple lamp offering', desc: 'Double-reed nadaswaram and thavil drum during the evening lamp offering (deeparadhana) at a Tamil temple. Excerpt, 2:30. The temple is not named in the source and is not Rameswaram.', alt: 'Audio recording of a loud double-reed horn and drums.', date: 'Modern recording', temporal: '', spatial: 'A Tamil temple (unnamed)', coverage: RM, credit: { by: 'Vis M', lic: 'CC BY 4.0', url: C('Thakil_%26_Nadaswaram_during_temple_Deeparadhana.ogg') }, tags: ['pilgrimage', 'shiva'], connects: 'Temple music in Tamil Nadu; used in the corridor walk' });
-add('rec-sama', { kind: 'audio', file: 'sama.mp3', title: 'Satrasya rddhi Sama (Sama Veda chant)', desc: 'A Sama Veda chant. Used in the Soundwalk for the Srikurmam section. Not recorded at Srikurmam.', alt: 'Audio recording of a chanted Sanskrit verse.', date: 'Modern recording', temporal: '', spatial: 'Unknown', coverage: SK, credit: { by: 'Puranastudy', lic: 'CC BY-SA 4.0', url: C('%E0%A4%B8%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%B8%E0%A5%8D%E0%A4%AF_%E0%A4%8B%E0%A4%A6%E0%A5%8D%E0%A4%A7%E0%A4%BF%E0%A4%83_%E0%A4%B8%E0%A4%BE%E0%A4%AE_Satrasya_rddhi_Sama.ogg') }, tags: ['vishnu'], connects: 'Soundwalk' });
-add('rec-odia', { kind: 'audio', file: 'odia-baidehisha.mp3', title: 'Upendra Bhanja, Baidehisha Bilasa, canto 17 (sung)', desc: 'The 17th canto of Baidehisha Bilasa, a Rama poem by the Odia poet Upendra Bhanja (c. 1670-1740), sung in Odia. Recorded in 2017. Not recorded at the Puri temple.', alt: 'Audio recording of an Odia poem sung by a solo voice.', date: 'Poem c. 1700; recording 2017', temporal: '1670 - 1740', spatial: 'Odisha', coverage: PU, credit: { by: 'Prateek Pattanaik', lic: 'CC BY-SA 4.0', url: C('Basi_Basistha_Jabali_Bamadeba.ogg') }, tags: ['vishnu', 'ramayana'], connects: 'Rama in Odia; Rameswaram\'s Ramayana' });
+add('rec-ocean', { kind: 'audio', file: 'ocean.mp3', title: 'Waves (ambient recording)', desc: 'Two minutes of waves breaking. Used in the Agni Tirtham and storm interactives and in the Soundwalk.', alt: 'Audio recording of ocean waves.', date: 'Modern recording', temporal: '', spatial: 'Unknown coast', coverage: RM, credit: { by: 'Luftrum', lic: 'CC BY 3.0', url: C('Oceanwavescrushing.ogg') }, tags: ['coastal'], connects: 'Agni Tirtham' });
+add('rec-nadaswaram', { kind: 'audio', file: 'nadaswaram.mp3', title: 'Thavil and nadaswaram at a temple lamp offering', desc: 'Double-reed nadaswaram and thavil drum during the evening lamp offering (deeparadhana) at a Tamil temple. Excerpt, 2:30.', alt: 'Audio recording of a loud double-reed horn and drums.', date: 'Modern recording', temporal: '', spatial: 'A Tamil temple (unnamed)', coverage: RM, credit: { by: 'Vis M', lic: 'CC BY 4.0', url: C('Thakil_%26_Nadaswaram_during_temple_Deeparadhana.ogg') }, tags: ['pilgrimage', 'shiva'], connects: 'Temple music in Tamil Nadu; used in the corridor walk' });
+add('rec-sama', { kind: 'audio', file: 'sama.mp3', title: 'Satrasya rddhi Sama (Sama Veda chant)', desc: 'A Sama Veda chant. Used in the Soundwalk for the Srikurmam section.', alt: 'Audio recording of a chanted Sanskrit verse.', date: 'Modern recording', temporal: '', spatial: 'Unknown', coverage: SK, credit: { by: 'Puranastudy', lic: 'CC BY-SA 4.0', url: C('%E0%A4%B8%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%B8%E0%A5%8D%E0%A4%AF_%E0%A4%8B%E0%A4%A6%E0%A5%8D%E0%A4%A7%E0%A4%BF%E0%A4%83_%E0%A4%B8%E0%A4%BE%E0%A4%AE_Satrasya_rddhi_Sama.ogg') }, tags: ['vishnu'], connects: 'Soundwalk' });
+add('rec-odia', { kind: 'audio', file: 'odia-baidehisha.mp3', title: 'Upendra Bhanja, Baidehisha Bilasa, canto 17 (sung)', desc: 'The 17th canto of Baidehisha Bilasa, a Rama poem by the Odia poet Upendra Bhanja (c. 1670-1740), sung in Odia. Recorded in 2017.', alt: 'Audio recording of an Odia poem sung by a solo voice.', date: 'Poem c. 1700; recording 2017', temporal: '1670 - 1740', spatial: 'Odisha', coverage: PU, credit: { by: 'Prateek Pattanaik', lic: 'CC BY-SA 4.0', url: C('Basi_Basistha_Jabali_Bamadeba.ogg') }, tags: ['vishnu', 'ramayana'], connects: 'Rama in Odia; Rameswaram\'s Ramayana' });
 })();
 
 }
@@ -512,7 +512,7 @@ ${conn(LK('rm-h-1883', '1883: the daily bath'), LK('rm-g-agni', 'Agni Tirtham'),
 page('rm-d-corridors', { title: 'The corridors', parent: 'rameswaram-temple-design', media: 'rm-prakaram-gitakart', tags: ['corridor', 'setupati', 'pilgrimage'],
   desc: `Long pillared corridors built under the Setupatis carry pilgrims and processions toward the sanctum.`,
   meta: { 'dcterms:temporal': '1600 - 1795', 'dcterms:date': '17th-18th century', 'dcterms:coverage': COAST.rm, 'dcterms:spatial': 'Prakaras, Ramanathaswamy Temple' },
-  body: `<x-embed src="widgets/corridor.html" h="380" cap="Walk the third corridor. The nadaswaram grows louder on approach."></x-embed><x-widget type="audio-inline" s="rec-nadaswaram" cap="The recording used in the corridor walk, made at another Tamil temple."></x-widget><p>The corridors are the temple's best-known feature. Painted ceilings, carved brackets and raised platforms run their full length. Saltykov drew a procession with elephants inside them in 1841, and in 1964 thousands of people sheltered in them from the cyclone. Built for the walk to the god, they also served as the island's storm shelter. Photographs from 2008 and 2011 show the pillars in bare grey stone, before the current yellow paint.</p><x-widget type="carousel" items="rm-prakaram-gitakart,rm-temple-inside,corridor3" cap="The corridors in 2011, around 2008 and in 2021, after repainting."></x-widget>${conn(LK('rm-h-1841', '1841'), LK('rm-h-1964', '1964'), LK('sk-d-tortoises', "Srikurmam's pillared walkway"))}${src(rmSrc.bes, rmSrc.branfoot, rmSrc.fergusson, 'Alexei Saltykov, lithograph, c. 1851, British Library', rmSrc.hindu64)}` });
+  body: `<x-embed src="widgets/corridor.html" h="380" cap="Walk the third corridor. The nadaswaram grows louder on approach."></x-embed><x-widget type="audio-inline" s="rec-nadaswaram" cap="The recording used in the corridor walk."></x-widget><p>The corridors are the temple's best-known feature. Painted ceilings, carved brackets and raised platforms run their full length. Saltykov drew a procession with elephants inside them in 1841, and in 1964 thousands of people sheltered in them from the cyclone. Built for the walk to the god, they also served as the island's storm shelter. Photographs from 2008 and 2011 show the pillars in bare grey stone, before the current yellow paint.</p><x-widget type="carousel" items="rm-prakaram-gitakart,rm-temple-inside,corridor3" cap="The corridors in 2011, around 2008 and in 2021, after repainting."></x-widget>${conn(LK('rm-h-1841', '1841'), LK('rm-h-1964', '1964'), LK('sk-d-tortoises', "Srikurmam's pillared walkway"))}${src(rmSrc.bes, rmSrc.branfoot, rmSrc.fergusson, 'Alexei Saltykov, lithograph, c. 1851, British Library', rmSrc.hindu64)}` });
 page('rm-d-donors', { title: 'Standing donor portraits', parent: 'rameswaram-temple-design', media: 'rm-kilavan-setupati', tags: ['setupati', 'donor', 'corridor'],
   desc: `Setupati kings and donors in stone, worshipping along the pilgrims' route in the temple they paid for.`,
   meta: { Repository: 'In place at the Ramanathaswamy Temple, Rameswaram', 'Acc. No.': 'In situ', 'dcterms:temporal': '1600 - 1799', 'dcterms:date': '17th-18th century', 'dcterms:coverage': COAST.rm, 'dcterms:spatial': 'Corridors, Ramanathaswamy Temple', Material: 'Stone, painted' },
@@ -603,7 +603,7 @@ page('srikurmam-history', { title: 'Srikurmam: History', type: 'path', parent: S
   path: ['sk-h-chodaganga', 'sk-h-ramanuja', 'sk-h-angkor', 'sk-h-chalukya', 'sk-h-1281', 'sk-h-1463', 'sk-h-1990', 'sk-h-hudhud', 'sk-h-2017', 'sk-h-2025'],
   meta: { 'dcterms:temporal': '1077 - 2025', 'dcterms:coverage': COAST.sk, 'dcterms:spatial': 'Srikurmam' },
   body: `<p>Much of Srikurmam's history is carved into its pillars. G. Sudhakar Naidu counted 208 inscriptions, most in Telugu and Sanskrit, and two Odia records were identified in 2025. The timeline runs from Anantavarman Chodaganga to the present.</p>
-<x-widget type="audio-inline" s="chant-srikurmam" cap="Tyagaraja's Telugu kriti to Rama, another of Vishnu's avatars. Not recorded at Srikurmam; chosen as Vaishnava devotional music from the Telugu tradition."></x-widget>
+<x-widget type="audio-inline" s="chant-srikurmam" cap="Tyagaraja's Telugu kriti to Rama, another of Vishnu's avatars, chosen as Vaishnava devotional music from the Telugu tradition."></x-widget>
 <x-widget type="timeline" nodes="srikurmam-history*" cap="Srikurmam, 1077-2025."></x-widget>${src(skSrc.naidu, skSrc.sastri, skSrc.dc, skSrc.hultzsch, skSrc.mukherjee)}` });
 page('sk-h-chodaganga', { title: '1077-1150: Anantavarman Chodaganga', parent: 'srikurmam-history', media: 'sk-vimana-cc0', tags: ['eastern-ganga', 'vishnu'],
   desc: `The Eastern Ganga king rules the Kalinga coast and, by tradition, repairs the Kurma temple.`,
@@ -741,7 +741,7 @@ page('tour-monsoon', { title: 'Tour: The monsoon and the storm', type: 'path', p
   body: `<p>The sea that sanctifies these temples also damages them. Sediment on the Chola coast records tsunamis between about 900 and 1215. A gale brought down what was left of Konark's main tower in 1848. The 1964 cyclone destroyed Dhanushkodi while thousands sheltered in Rameswaram's corridors. At Trincomalee, the sea held pieces of the old temple. The 2004 tsunami reached the Shore Temple, and in 2014 Cyclone Hudhud damaged Srikurmam's tortoise enclosure.</p><x-widget type="map" nodes="tour-monsoon*" cap="Storms on the map."></x-widget>` });
 page('soundwalk', { title: 'Soundwalk', parent: 'monsoon-tigers', media: 'soundwalk', desc: `An annotated track that moves up the coast from Rameswaram to Srikurmam to Puri.`,
   meta: { 'dcterms:temporal': '2026', 'dcterms:coverage': COAST.rm, 'dcterms:spatial': 'Rameswaram to Puri' },
-  body: `<x-widget type="carousel" items="rm-prakaram-gitakart,sk-vimana-side,pu-temple-wall" cap="Rameswaram, Srikurmam and Puri."></x-widget><x-widget type="audio" s="soundwalk"></x-widget><p>Four minutes, one recording per temple: ${LK('media/rec-nadaswaram', 'nadaswaram and thavil')} for Rameswaram, ${LK('media/chant-srikurmam', "Tyagaraja's Telugu kriti")} for Srikurmam and ${LK('media/rec-odia', 'a sung Odia Rama poem')} for Puri. None was recorded at the temples themselves.</p>` });
+  body: `<x-widget type="carousel" items="rm-prakaram-gitakart,sk-vimana-side,pu-temple-wall" cap="Rameswaram, Srikurmam and Puri."></x-widget><x-widget type="audio" s="soundwalk"></x-widget><p>Four minutes, one recording per temple: ${LK('media/rec-nadaswaram', 'nadaswaram and thavil')} for Rameswaram, ${LK('media/chant-srikurmam', "Tyagaraja's Telugu kriti")} for Srikurmam and ${LK('media/rec-odia', 'a sung Odia Rama poem')} for Puri.</p>` });
 
 /* ============================== TAGS / GLOSSARY ============================== */
 window.TERMS = {
@@ -819,7 +819,7 @@ pg(PU, { title: 'Jagannatha Temple, Puri', layout: 'image-header', header: 'pu-t
   tags: ['vishnu', 'eastern-ganga', 'pilgrimage', 'coastal', 'bay-of-bengal', 'wells'],
   meta: { 'dcterms:temporal': '1136 - 1230', 'dcterms:date': 'Begun under Chodaganga, 12th c.; Jagannatha made state god 1230', 'dcterms:coverage': CO, 'dcterms:spatial': 'Puri, Odisha' },
   body: `${lede(`The story of Jagannatha, an avatar of Hindu god Vishnu, begins in a forest. According to the temple's legend, which we learned chiefly from a priest at the site, a Sabara chief named Viswavasu worshipped the god in secret as Nila Madhava before a king brought him to Puri. By 1230 at the latest, the Eastern Ganga king Anangabhima III had dedicated his kingdom to Jagannatha and ruled as the god's deputy. That's a shift that historian Hermann Kulke has traced in detail.`)}
-<p>Water plays an important role in regulating time at Jagannatha temple. Every year in the month of June, priests bathe the three wooden gods in public in front of everyone with 108 pots with water drawn from a single well. After the ritual bathing, the gods are said to fall ill and as a result, be hidden for about two weeks. In the sense, the bath is a double-edged sword: it puts on the gods on display and also removes them from view.</p>
+<p>Water plays an important role in regulating time at Jagannatha temple. Every year in the month of June, priests bathe the three wooden gods in public in front of everyone with 108 pots with water drawn from a single well. After the ritual bathing, the gods are said to fall ill and as a result, be hidden for about two weeks. In that sense, the bath is a double-edged sword: it puts the gods on display and also removes them from view.</p>
 <x-widget type="map" nodes="puri-geography-and-water*" cap="Places tied to Puri by water and by its kings."></x-widget>
 <h3>Explore</h3><x-widget type="cards" items="puri-history,puri-geography-and-water,puri-gallery-tour,puri-temple-design,puri-visual-glossary"></x-widget>
 <h3>Where to next?</h3>
@@ -830,7 +830,7 @@ pg('puri-history', { title: 'Puri: History', type: 'path', parent: PU, media: 'p
   path: ['pu-h-sabara', 'pu-h-chodaganga', 'pu-h-1198', 'pu-h-1230', 'pu-h-aruna', 'pu-h-engraving', 'pu-h-paintings', 'pu-h-1890s', 'pu-h-2022'],
   meta: { 'dcterms:temporal': '1100 - 2022', 'dcterms:coverage': CO, 'dcterms:spatial': 'Puri' },
   body: `<p>The Eastern Ganga kings began the temple in the 12th century and made its god their sovereign in the 13th. By the 19th century, the Ratha Yatra had become one of the best-known festivals in India, printed in European books and painted for pilgrims. Click any point on the timeline to open it.</p>
-<x-widget type="audio-inline" s="rec-odia" cap="A canto of Upendra Bhanja's Odia Rama poem Baidehisha Bilasa, sung in 2017. Odia devotional poetry of this kind was performed in Puri's temple culture; the recording was not made at the temple."></x-widget>
+<x-widget type="audio-inline" s="rec-odia" cap="A canto of Upendra Bhanja's Odia Rama poem Baidehisha Bilasa, sung in 2017. Odia devotional poetry of this kind was performed in Puri's temple culture."></x-widget>
 <x-widget type="timeline" nodes="puri-history*" cap="Puri, legend to 2022."></x-widget>${S(src.kulke78, src.kulke81, src.starza, src.odr07)}` });
 pg('pu-h-sabara', { title: 'Before the temple: Nila Madhava and the Sabaras (legend)', parent: 'puri-history', media: 'pu-kalighat-cleveland', tags: ['vishnu'],
   desc: `In the origin legend, a Sabara chief named Viswavasu worships the god in the forest before a king brings him to Puri.`,
@@ -957,11 +957,11 @@ Object.entries(fixLinks).forEach(([m, o]) => Object.entries(o).forEach(([i, l]) 
 // Soundwalk rebuilt without the waves: one recording per temple
 Object.assign(M.soundwalk, {
   title: 'Soundwalk: Rameswaram, Srikurmam, Puri',
-  desc: 'A four-minute track built from three openly licensed recordings, one for each temple. None was recorded at the temples.',
+  desc: 'A four-minute track built from three openly licensed recordings, one for each temple.',
   credit: { by: 'Monsoon Tigers, from Vis M (CC BY 4.0), Ramakrishnan Murthy et al. (CC BY-SA 4.0) and Prateek Pattanaik (CC BY-SA 4.0)', lic: 'CC BY-SA 4.0', url: '#/soundwalk' },
   date: '2026 (assembled)', spatial: 'Rameswaram, Srikurmam and Puri', tags: ['pilgrimage', 'coastal'],
   cues: [
-    { s: 0, e: 80, t: 'Rameswaram', d: 'Nadaswaram and thavil, the reed and drum heard at Tamil temple rituals. Recorded at another Tamil temple.', img: 'rm-prakaram-gitakart', link: 'rm-d-corridors' },
+    { s: 0, e: 80, t: 'Rameswaram', d: 'Nadaswaram and thavil, the reed and drum heard at Tamil temple rituals.', img: 'rm-prakaram-gitakart', link: 'rm-d-corridors' },
     { s: 80, e: 160, t: 'Srikurmam', d: 'Tyagaraja\'s Telugu kriti "Evvare Ramayya Nee Sari," a song to Rama, another avatar of Vishnu.', img: 'sk-vimana-side', link: 'srikurmam-history' },
     { s: 160, e: 240, t: 'Puri', d: 'Canto 17 of Upendra Bhanja\'s Odia Rama poem Baidehisha Bilasa, sung.', img: 'pu-temple-wall', link: 'puri-history' } ],
 });
@@ -969,9 +969,9 @@ Object.assign(M.soundwalk, {
 // media text cleanup
 const set = (k, o) => Object.assign(M[k], o);
 set('tevaram-rameswaram', { desc: 'A Tevaram hymn by the 8th-century saint Sundarar to Shiva at Tiruketheeswaram, near Mannar in Sri Lanka, the temple at the far end of the causeway from Rameswaram. Sung by Jaya Ramamurthy.' });
-set('chant-srikurmam', { desc: M['chant-srikurmam'].desc.replace(/ Not recorded at Srikurmam;.*$/, ' Not recorded at Srikurmam.') });
+set('chant-srikurmam', { desc: M['chant-srikurmam'].desc.replace(/ Not recorded at Srikurmam[;.].*$/, '') });
 set('soundwalk', { connects: 'Rameswaram, Srikurmam and Puri' });
-set('rec-ocean', { desc: 'Two minutes of waves breaking, used as background sound in the Agni Tirtham and storm interactives. Not recorded at Rameswaram.' });
+set('rec-ocean', { desc: 'Two minutes of waves breaking, used as background sound in the Agni Tirtham and storm interactives.' });
 set('pu-narendra-tank', { desc: 'Narendra Pokhari, a large tank in Puri where stand-in images of the gods are rowed during the summer Chandan Yatra.' });
 set('mural', { desc: 'A painting from the temple corridors, apparently showing Krishna dancing on the hoods of the serpent Kaliya, with a serpent wife pleading at right. Kaliya had poisoned the Yamuna until Krishna subdued him.' });
 delete M['rec-sama'];
@@ -1055,7 +1055,7 @@ Object.values(P).forEach((p) => {
   link('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&display=swap');
   var css = { skin: '', leaflet: '' };
   function getCss(url, key) { fetch(url).then(function (r) { return r.text(); }).then(function (t) { css[key] = t; ready(); }, function () { ready(); }); }
-  getCss(BASE + 'skin/skin.css?v=1796793279939', 'skin');
+  getCss(BASE + 'skin/skin.css?v=1796793778544', 'skin');
   if (needMap) { pending++; getCss('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css', 'leaflet'); }
   if (needMap) whenLoaded(script('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js'));
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', ready); else ready();

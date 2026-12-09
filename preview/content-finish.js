@@ -16,11 +16,11 @@ Object.entries(fixLinks).forEach(([m, o]) => Object.entries(o).forEach(([i, l]) 
 // Soundwalk rebuilt without the waves: one recording per temple
 Object.assign(M.soundwalk, {
   title: 'Soundwalk: Rameswaram, Srikurmam, Puri',
-  desc: 'A four-minute track built from three openly licensed recordings, one for each temple. None was recorded at the temples.',
+  desc: 'A four-minute track built from three openly licensed recordings, one for each temple.',
   credit: { by: 'Monsoon Tigers, from Vis M (CC BY 4.0), Ramakrishnan Murthy et al. (CC BY-SA 4.0) and Prateek Pattanaik (CC BY-SA 4.0)', lic: 'CC BY-SA 4.0', url: '#/soundwalk' },
   date: '2026 (assembled)', spatial: 'Rameswaram, Srikurmam and Puri', tags: ['pilgrimage', 'coastal'],
   cues: [
-    { s: 0, e: 80, t: 'Rameswaram', d: 'Nadaswaram and thavil, the reed and drum heard at Tamil temple rituals. Recorded at another Tamil temple.', img: 'rm-prakaram-gitakart', link: 'rm-d-corridors' },
+    { s: 0, e: 80, t: 'Rameswaram', d: 'Nadaswaram and thavil, the reed and drum heard at Tamil temple rituals.', img: 'rm-prakaram-gitakart', link: 'rm-d-corridors' },
     { s: 80, e: 160, t: 'Srikurmam', d: 'Tyagaraja\'s Telugu kriti "Evvare Ramayya Nee Sari," a song to Rama, another avatar of Vishnu.', img: 'sk-vimana-side', link: 'srikurmam-history' },
     { s: 160, e: 240, t: 'Puri', d: 'Canto 17 of Upendra Bhanja\'s Odia Rama poem Baidehisha Bilasa, sung.', img: 'pu-temple-wall', link: 'puri-history' } ],
 });
@@ -28,9 +28,9 @@ Object.assign(M.soundwalk, {
 // media text cleanup
 const set = (k, o) => Object.assign(M[k], o);
 set('tevaram-rameswaram', { desc: 'A Tevaram hymn by the 8th-century saint Sundarar to Shiva at Tiruketheeswaram, near Mannar in Sri Lanka, the temple at the far end of the causeway from Rameswaram. Sung by Jaya Ramamurthy.' });
-set('chant-srikurmam', { desc: M['chant-srikurmam'].desc.replace(/ Not recorded at Srikurmam;.*$/, ' Not recorded at Srikurmam.') });
+set('chant-srikurmam', { desc: M['chant-srikurmam'].desc.replace(/ Not recorded at Srikurmam[;.].*$/, '') });
 set('soundwalk', { connects: 'Rameswaram, Srikurmam and Puri' });
-set('rec-ocean', { desc: 'Two minutes of waves breaking, used as background sound in the Agni Tirtham and storm interactives. Not recorded at Rameswaram.' });
+set('rec-ocean', { desc: 'Two minutes of waves breaking, used as background sound in the Agni Tirtham and storm interactives.' });
 set('pu-narendra-tank', { desc: 'Narendra Pokhari, a large tank in Puri where stand-in images of the gods are rowed during the summer Chandan Yatra.' });
 set('mural', { desc: 'A painting from the temple corridors, apparently showing Krishna dancing on the hoods of the serpent Kaliya, with a serpent wife pleading at right. Kaliya had poisoned the Yamuna until Krishna subdued him.' });
 delete M['rec-sama'];

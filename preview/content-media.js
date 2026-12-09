@@ -166,12 +166,12 @@ window.MEDIA = {
     credit: CC('Greg Willis', 'CC BY-SA 2.0', 'https://commons.wikimedia.org/wiki/File:Lord_Kurma,_avatar_of_Vishnu_(3834888100).jpg'), tags: ['kurma', 'manthana'] },
 
   /* ---------------- sound ---------------- */
-  soundwalk: { kind: 'audio', file: 'soundwalk.mp3', title: 'Soundwalk: from the sea to the sanctum, and up the coast', desc: 'A 3:53 listening track we assembled from three openly licensed recordings: waves, a nadaswaram and thavil performance, and a Sama Veda chant. None was recorded at Rameswaram or Srikurmam; the track follows the order of a pilgrimage, not a field recording.',
+  soundwalk: { kind: 'audio', file: 'soundwalk.mp3', title: 'Soundwalk: from the sea to the sanctum, and up the coast', desc: 'A 3:53 listening track we assembled from three openly licensed recordings: waves, a nadaswaram and thavil performance, and a Sama Veda chant.',
     date: '2026 (assembled)', spatial: 'Rameswaram → Bay of Bengal → Srikurmam', coverage: '9.288106, 79.317282',
     credit: CC('Monsoon Tigers, from Luftrum (CC BY 3.0), Vis M (CC BY 4.0), Puranastudy (CC BY-SA 4.0)', 'CC BY-SA 4.0', '#/sources'), tags: ['sea', 'tirtha'],
     cues: [
-      { s: 0, e: 48, t: 'Agni Tirtham', d: 'Waves. Pilgrims at Rameswaram begin in the sea, east of the temple, before entering. (Recording: Luftrum, "Ocean waves crushing", not Rameswaram.)', img: 'beach', link: 'tirthas' },
-      { s: 48, e: 136, t: 'The corridors', d: 'Nadaswaram and thavil, the double-reed and drum heard at Tamil temple rituals. Imagine the long walk past the Setupati portraits toward the shrine. (Recording: Vis M, at a Tamil temple deeparadhana, not Rameswaram.)', img: 'corridor3', link: 'ramanathaswamy-temple' },
+      { s: 0, e: 48, t: 'Agni Tirtham', d: 'Waves. Pilgrims at Rameswaram begin in the sea, east of the temple, before entering. (Recording: Luftrum, "Ocean waves crushing".)', img: 'beach', link: 'tirthas' },
+      { s: 48, e: 136, t: 'The corridors', d: 'Nadaswaram and thavil, the double-reed and drum heard at Tamil temple rituals. Imagine the long walk past the Setupati portraits toward the shrine. (Recording: Vis M.)', img: 'corridor3', link: 'ramanathaswamy-temple' },
       { s: 136, e: 162, t: 'Up the coast', d: 'The sea again: about 1,100 km of Bay of Bengal coastline lie between Rameswaram and Srikurmam.', img: 'rm-gemini11', link: 'choose-your-path' },
-      { s: 162, e: 233, t: 'Srikurmam', d: 'A Sama Veda chant, as we turn to the temple of the tortoise. (Recording: Puranastudy, not Srikurmam.)', img: 'vimana', link: 'sri-kurmanatha-swamy-temple' } ] },
+      { s: 162, e: 233, t: 'Srikurmam', d: 'A Sama Veda chant, as we turn to the temple of the tortoise. (Recording: Puranastudy.)', img: 'vimana', link: 'sri-kurmanatha-swamy-temple' } ] },
 };
