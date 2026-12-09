@@ -606,9 +606,9 @@ page('srikurmam-history', { title: 'Srikurmam: History', type: 'path', parent: S
 <x-widget type="audio-inline" s="chant-srikurmam" cap="Tyagaraja's Telugu kriti to Rama, another of Vishnu's avatars, chosen as Vaishnava devotional music from the Telugu tradition."></x-widget>
 <x-widget type="timeline" nodes="srikurmam-history*" cap="Srikurmam, 1077-2025."></x-widget>${src(skSrc.naidu, skSrc.sastri, skSrc.dc, skSrc.hultzsch, skSrc.mukherjee)}` });
 page('sk-h-chodaganga', { title: '1077-1150: Anantavarman Chodaganga', parent: 'srikurmam-history', media: 'sk-vimana-cc0', tags: ['eastern-ganga', 'vishnu'],
-  desc: `The Eastern Ganga king rules the Kalinga coast and, by tradition, repairs the Kurma temple.`,
+  desc: `The Eastern Ganga king rules the Kalinga coast and repairs the Kurma temple.`,
   meta: { 'dcterms:temporal': '1077 - 1150', 'dcterms:date': 'r. c. 1077-1150 (other sources: 1078-1147)', 'dcterms:coverage': COAST.sk, 'dcterms:spatial': 'Srikurmam' },
-  body: `<x-media s="sk-vimana-cc0" size="small" align="right" cap="desc"></x-media><p>Anantavarman Chodaganga ruled the coast from the Ganges delta to the Godavari. He began the Jagannatha temple at Puri, and according to Mukherjee he "repaired the Kurma temple at Srikurmam." His reign is when Srikurmam's god became Vishnu's.</p><div class="clear"></div>${conn(XL('1077-1150-the-imperial-eastern-gangas-and-puri', 'Konark: the imperial Eastern Gangas'), LK('jagannatha-temple-puri', 'Puri'))}${src(skSrc.mukherjee, skSrc.naidu, skSrc.behera, skSrc.kulke81)}` });
+  body: `<x-media s="sk-vimana-cc0" size="small" align="right" cap="desc"></x-media><p>Anantavarman Chodaganga was an Eastern Ganga king who ruled from about 1077 to 1150, with his kingdom running from the Ganges delta to the Godavari. He started building the Puri temple that stands today, with the first building phase dated to about 1136. According to Mukherjee, he "repaired the Kurma temple at Srikurmam." During his reign, the god at Srikurmam began to be worshipped as Kurma.</p><div class="clear"></div>${conn(XL('1077-1150-the-imperial-eastern-gangas-and-puri', 'Konark: the imperial Eastern Gangas'), LK('jagannatha-temple-puri', 'Puri'))}${src(skSrc.mukherjee, skSrc.naidu, skSrc.behera, skSrc.kulke81)}` });
 page('sk-h-ramanuja', { title: 'c. 1100s: Ramanuja renames the god (tradition)', parent: 'srikurmam-history', media: 'sk-chakra-shankha', tags: ['vishnu', 'shiva'],
   desc: `Ramanuja's followers recount how he found the god worshipped as Shaiva and declared it Kurma.`,
   meta: { 'dcterms:temporal': '1100 - 1137', 'dcterms:date': 'Tradition; Ramanuja\'s traditional dates end in 1137', 'dcterms:coverage': COAST.sk, 'dcterms:spatial': 'Srikurmam' },
@@ -1055,7 +1055,7 @@ Object.values(P).forEach((p) => {
   link('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&display=swap');
   var css = { skin: '', leaflet: '' };
   function getCss(url, key) { fetch(url).then(function (r) { return r.text(); }).then(function (t) { css[key] = t; ready(); }, function () { ready(); }); }
-  getCss(BASE + 'skin/skin.css?v=1796793778544', 'skin');
+  getCss(BASE + 'skin/skin.css?v=1796794625576', 'skin');
   if (needMap) { pending++; getCss('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css', 'leaflet'); }
   if (needMap) whenLoaded(script('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js'));
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', ready); else ready();
