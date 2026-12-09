@@ -5,6 +5,7 @@
    flag-post, eastern-ganga, travellers-views. */
 const PATCH = {
   'rm-gemini11': ['India and Sri Lanka seen from orbit, with pale shallow water between them.', ['coastal', 'bay-of-bengal', 'ramayana'], 'Monsoon: the whole Bay of Bengal rim, Trincomalee at right edge'],
+  'rm-galpota': ['A long stone slab resting on low stone supports, its top covered in rows of carved script and its end carved with elephants.', ['inscription'], 'Sri Lankan patrons across the strait, as at Trincomalee'],
   'rm-adams-bridge': ['Satellite view of a chain of sandbanks running diagonally between two islands.', ['ramayana', 'coastal', 'pilgrimage'], 'Ramayana crossing → Trincomalee and Prambanan'],
   beach: ['Pilgrims on stone steps and in the shallow sea beside a railing, with pink pavilions along the shore.', ['coastal', 'tirtha', 'pilgrimage'], 'Monsoon coast; compare Chandrabhaga Beach at Konark'],
   'rm-gopuram-east': ['A tall tiered gateway tower, cream-coloured, rising over the temple wall at dawn.', ['gopuram', 'shiva', 'pilgrimage'], 'Shiva temples at Trincomalee and the Shore Temple'],

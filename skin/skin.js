@@ -32,6 +32,11 @@ window.MEDIA = {
       { x: .72, y: .48, w: .27, h: .27, t: 'Sri Lanka', d: 'Lanka of the Ramayana, across the strait from Rameswaram.' },
       { x: .6, y: .47, w: .1, h: .1, t: 'Palk Bay and the shallows', d: 'The light-coloured water is shallow sea. Rameswaram sits at its southern edge, roughly where the shoals reach toward Sri Lanka (position approximate).', link: 'ramanathaswamy-temple' },
       { x: .55, y: .12, w: .3, h: .2, t: 'Bay of Bengal', d: 'Srikurmam lies far up this coast, about 1,100 km north of Rameswaram (outside this frame).', link: 'sri-kurmanatha-swamy-temple' } ] },
+  'rm-galpota': { file: 'rm-galpota.jpg', title: 'The Galpota, Polonnaruwa',
+    desc: 'The Galpota, or "stone book," at Polonnaruwa in Sri Lanka: a slab about eight meters long carved with an inscription of Nissankamalla (r. c. 1187-1196), with elephants on its end. Photographed 2013.',
+    date: '15 January 2013', temporal: '2013', spatial: 'Polonnaruwa, Sri Lanka', coverage: '7.947, 81.001',
+    credit: CC('Ji-Elle', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Polonnaruwa-Gal_Pota_(1).jpg'),
+    tags: ['inscription'] },
   'rm-adams-bridge': { file: 'rm-adams-bridge.jpg', title: "Adam's Bridge (Rama Setu) from ASTER, 2020",
     desc: "A NASA ASTER satellite image of the chain of limestone shoals between Pamban Island and Mannar Island, acquired 25 March 2020. NASA describes the chain as about 48 km long. Inset: location within the Palk Strait.",
     date: '25 March 2020', temporal: '2020', spatial: 'Palk Strait between Pamban Island (India) and Mannar Island (Sri Lanka)', coverage: '9.12, 79.52',
@@ -205,6 +210,7 @@ window.MEDIA = {
    flag-post, eastern-ganga, travellers-views. */
 const PATCH = {
   'rm-gemini11': ['India and Sri Lanka seen from orbit, with pale shallow water between them.', ['coastal', 'bay-of-bengal', 'ramayana'], 'Monsoon: the whole Bay of Bengal rim, Trincomalee at right edge'],
+  'rm-galpota': ['A long stone slab resting on low stone supports, its top covered in rows of carved script and its end carved with elephants.', ['inscription'], 'Sri Lankan patrons across the strait, as at Trincomalee'],
   'rm-adams-bridge': ['Satellite view of a chain of sandbanks running diagonally between two islands.', ['ramayana', 'coastal', 'pilgrimage'], 'Ramayana crossing → Trincomalee and Prambanan'],
   beach: ['Pilgrims on stone steps and in the shallow sea beside a railing, with pink pavilions along the shore.', ['coastal', 'tirtha', 'pilgrimage'], 'Monsoon coast; compare Chandrabhaga Beach at Konark'],
   'rm-gopuram-east': ['A tall tiered gateway tower, cream-coloured, rising over the temple wall at dawn.', ['gopuram', 'shiva', 'pilgrimage'], 'Shiva temples at Trincomalee and the Shore Temple'],
@@ -419,10 +425,10 @@ page('rm-h-sanctum', { title: 'c. 12th century: The sanctum', parent: 'rameswara
   desc: `The oldest stone in the temple, around the linga of Ramanatha, is usually dated to the 12th century.`,
   meta: { 'dcterms:temporal': '1100 - 1199', 'dcterms:date': 'c. 12th century', 'dcterms:coverage': COAST.rm, 'dcterms:spatial': 'Sanctum, Ramanathaswamy Temple' },
   body: `<x-media s="rm-gopuram-east" size="medium" cap="desc"></x-media><p>According to the Setu Mahatmya, Rama installed the linga in the sanctum after the war. James Fergusson observed that the central shrines are built of a dark, hard limestone unlike the rest of the temple, which suggests they are older. He also recorded that the temple's early inscriptions were destroyed during a lawsuit over its management, one reason its early history is difficult to date.</p>${unc(`No dated inscription survives for the sanctum. The 12th-century date is based on style.`)}${conn(LK('rm-d-linga', "Rama's linga"), XL('mt-tr-stop-valmiki', 'Trincomalee: Ravana lifts Kailasa'))}${src(rmSrc.setu, rmSrc.fergusson, rmSrc.gaur, rmSrc.sethuraman)}` });
-page('rm-h-nissanka', { title: 'c. 1187-1196: Nissankamalla of Polonnaruwa', parent: 'rameswaram-history', media: 'rm-gemini11', tags: ['pilgrimage', 'coastal', 'bay-of-bengal'],
+page('rm-h-nissanka', { title: 'c. 1187-1196: Nissankamalla of Polonnaruwa', parent: 'rameswaram-history', media: 'rm-galpota', tags: ['pilgrimage', 'coastal', 'bay-of-bengal'],
   desc: `A Sri Lankan king who claimed Kalinga birth records gifts and a building at Rameswaram.`,
   meta: { 'dcterms:temporal': '1187 - 1196', 'dcterms:date': 'Reign of Nissankamalla, c. 1187-1196', 'dcterms:coverage': COAST.rm, 'dcterms:spatial': 'Rameswaram; inscription at Polonnaruwa, Sri Lanka' },
-  body: `<x-media s="rm-gemini11" size="medium" cap="The two shores the king's patronage crossed: India and Sri Lanka, with Rameswaram at the strait between them (Gemini 11, 1966)."></x-media><p>Bes and Branfoot cite an inscription of Nissankamalla, king of Polonnaruwa in Sri Lanka, recording that he weighed himself against gifts, a rite known as tulabhara, and built a temple at Rameswaram. Nissankamalla also claimed birth in Kalinga, the coast of Srikurmam, so a single inscription links Sri Lanka, Rameswaram and Kalinga, with a Sri Lankan king as patron on the Indian side of the strait.</p>${conn(LK(SK, 'Srikurmam (Kalinga)'), XL('mt-trincomalee', 'Trincomalee'))}${src(rmSrc.ez, rmSrc.bes)}` });
+  body: `<x-media s="rm-galpota" size="medium" cap="desc"></x-media><p>Bes and Branfoot cite an inscription of Nissankamalla, king of Polonnaruwa in Sri Lanka, recording that he weighed himself against gifts, a rite known as tulabhara, and built a temple at Rameswaram. Nissankamalla also claimed birth in Kalinga, the coast of Srikurmam, so a single inscription links Sri Lanka, Rameswaram and Kalinga, with a Sri Lankan king as patron on the Indian side of the strait.</p>${conn(LK(SK, 'Srikurmam (Kalinga)'), XL('mt-trincomalee', 'Trincomalee'))}${src(rmSrc.ez, rmSrc.bes)}` });
 page('rm-h-1414', { title: '1414 or 1464: A Ceylon prince and Trincomalee stone', parent: 'rameswaram-history', media: 'rm-gemini11', tags: ['shiva', 'pilgrimage', 'coastal'],
   desc: `The main shrines are said to have been built with the help of a Ceylon prince, Pararajasekhara, from stone cut at Trincomalee.`,
   meta: { 'dcterms:temporal': '1414 - 1464', 'dcterms:date': 'Saka 1386 per Burgess (= 1464 CE, though he writes 1414); Saka 1336 (= 1414) per Pathmanathan', 'dcterms:coverage': COAST.rm, 'dcterms:spatial': 'Rameswaram; stone said to come from Trincomalee' },
@@ -1055,7 +1061,7 @@ Object.values(P).forEach((p) => {
   link('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&display=swap');
   var css = { skin: '', leaflet: '' };
   function getCss(url, key) { fetch(url).then(function (r) { return r.text(); }).then(function (t) { css[key] = t; ready(); }, function () { ready(); }); }
-  getCss(BASE + 'skin/skin.css?v=1796796108654', 'skin');
+  getCss(BASE + 'skin/skin.css?v=1796842921059', 'skin');
   if (needMap) { pending++; getCss('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css', 'leaflet'); }
   if (needMap) whenLoaded(script('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js'));
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', ready); else ready();
