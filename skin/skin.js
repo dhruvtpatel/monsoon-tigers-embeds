@@ -757,7 +757,6 @@ page('sk-d-kurma', { title: 'The Kurma image', parent: 'srikurmam-temple-design'
   meta: { Repository: 'In place at the Sri Kurmanatha Swamy Temple (in worship)', 'Acc. No.': 'In situ', 'dcterms:temporal': '1077 - 1300', 'dcterms:date': 'Undated (in worship); temple flourishing by late 11th c.', 'dcterms:coverage': COAST.sk, 'dcterms:spatial': 'Sanctum, Srikurmam', Material: 'Black stone (reported)' },
   body: `<x-media s="sk-churning-met" size="medium" cap="desc"></x-media><p>At Srikurmam the tortoise is the god in the sanctum. The image is in worship and no openly licensed photograph of it was found. News reports describe it as a black stone in three parts, a head facing west, a body and a tail, about two and a half feet long and covered in sandalwood paste.</p>
 <p>That description suggests a sacred stone later read as a tortoise rather than a carved figure of Vishnu. Naming the stone Kurma brought it into the Vaishnava fold without replacing it. The tortoise suited the purpose: it is tied to water, and in the Puranas it is Vishnu.</p>
-${unc(`The description of the sanctum stone comes from news reports.`)}
 ${conn(LK('sk-h-ramanuja', 'The renaming tradition'), LK('sk-h-angkor', 'Angkor Wat'), LK('sk-d-tortoises', 'Living tortoises'))}
 <p class="srcs"><small>Sources: ${skSrc.mukherjee}; ${skSrc.hultzsch}; ${skSrc.kumari}; ${skSrc.naidu}; ${skSrc.aiis}; ${skSrc.mannikka}; ${skSrc.kulke78}; ${skSrc.rahman}; ${skSrc.metchurn}.</small></p>` });
 page('sk-d-flagposts', { title: 'Two flag posts and a west-facing god', parent: 'srikurmam-temple-design', media: 'sk-dhvaja-court', tags: ['flag-post', 'vishnu'],
@@ -1174,7 +1173,7 @@ Object.values(P).forEach((p) => {
   link('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&display=swap');
   var css = { skin: '', leaflet: '' };
   function getCss(url, key) { fetch(url).then(function (r) { return r.text(); }).then(function (t) { css[key] = t; ready(); }, function () { ready(); }); }
-  getCss(BASE + 'skin/skin.css?v=1796855200630', 'skin');
+  getCss(BASE + 'skin/skin.css?v=1796857019176', 'skin');
   if (needMap) { pending++; getCss('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css', 'leaflet'); }
   if (needMap) whenLoaded(script('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js'));
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', ready); else ready();
