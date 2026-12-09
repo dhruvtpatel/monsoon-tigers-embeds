@@ -38,12 +38,12 @@ const src = {
   sutton: `Amos Sutton, <em>A Narrative of the Mission to Orissa, the Site of the Temple of Jugurnath</em> (Boston: David Marks for the Free-will Baptist Connexion, 1833), via Internet Archive`,
 };
 pg(PU, { title: 'Jagannatha Temple, Puri', layout: 'image-header', header: 'pu-temple-night',
-  desc: `A temple to Jagannatha, a form of Vishnu, on the Odisha coast of the Bay of Bengal.`,
+  desc: `A temple honoring Jagannatha, a form of Vishnu, on the Odisha coast of the Bay of Bengal.`,
   path: ['puri-history', 'puri-geography-and-water', 'puri-gallery-tour', 'puri-temple-design', 'puri-visual-glossary'],
   tags: ['vishnu', 'eastern-ganga', 'pilgrimage', 'coastal', 'bay-of-bengal', 'wells'],
   meta: { 'dcterms:temporal': '1136 - 1230', 'dcterms:date': 'Begun under Chodaganga, 12th c.; Jagannatha made state god 1230', 'dcterms:coverage': CO, 'dcterms:spatial': 'Puri, Odisha' },
-  body: `${lede(`Jagannatha began as a forest god and became the ruler of a kingdom. According to the temple's legend, the Sabara (tribal) chief Viswavasu worshipped him in secret as Nila Madhava until a king brought him to Puri. By 1230, the Eastern Ganga king Anangabhima III had dedicated his kingdom to Jagannatha and ruled as the god's deputy, a shift the historian Hermann Kulke traces in detail.`)}
-<p>Water rites still decide when this royal god can be seen. Each June, priests bathe the three wooden gods in public with 108 pots drawn from a single well. The gods are then said to fall ill and are hidden for about two weeks, so the bath that puts them on display also takes them out of view.</p>
+  body: `${lede(`The story of Jagannatha, an avatar of Hindu god Vishnu, begins in a forest. According to the temple's legend, which we learned chiefly from a priest at the site, a Sabara chief named Viswavasu worshipped the god in secret as Nila Madhava before a king brought him to Puri. By 1230 at the latest, the Eastern Ganga king Anangabhima III had dedicated his kingdom to Jagannatha and ruled as the god's deputy. That's a shift that historian Hermann Kulke has traced in detail.`)}
+<p>Water plays an important role in regulating time at Jagannatha temple. Every year in the month of June, priests bathe the three wooden gods in public in front of everyone with 108 pots with water drawn from a single well. After the ritual bathing, the gods are said to fall ill and as a result, be hidden for about two weeks. In the sense, the bath is a double-edged sword: it puts on the gods on display and also removes them from view.</p>
 <x-widget type="map" nodes="puri-geography-and-water*" cap="Places tied to Puri by water and by its kings."></x-widget>
 <h3>Explore</h3><x-widget type="cards" items="puri-history,puri-geography-and-water,puri-gallery-tour,puri-temple-design,puri-visual-glossary"></x-widget>
 <h3>Where to next?</h3>
