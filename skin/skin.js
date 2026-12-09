@@ -992,15 +992,19 @@ Object.values(P).forEach((p) => {
   var P = window.PAGES, M = window.MEDIA;
   var EXP = {}; ["rm-gopuram-east","rm-salt-1809","tevaram-rameswaram","rm-gopuram-tower","rm-harbour","rm-gemini11","rm-thirumalai-setupati","rm-kilavan-setupati","rm-vijayaraghunatha-setupati","corridor3","rm-saltykov-procession","watercolor-1849","rm-temple-inside","rm-dhanushkodi-church","rm-adams-bridge","rm-temple-mk1","beach","rm-lakshmana-tank","rm-sugreeva-tirtha","rm-floating-stone","rm-dhanushkodi-pano","tank","rm-prakaram-gitakart","rec-nadaswaram","rm-temple-saral","rm-corridor-night","rm-temple-mk3","sk-vimana-side","sk-inscribed-pillar","chant-srikurmam","sk-vimana-cc0","sk-chakra-shankha","angkor","sk-pillar-b","sk-tank-mandapa","sk-cc0-54","sk-tortoises","sk-varaha","sk-matsya","sk-kurma-statue","sk-entrance","sk-vimana-c","pu-beach-fishermen","sk-outer-wall","pu-temple-night","pu-aruna-pillar","angkor-kurma","sk-cc0-42","sk-dhvaja-court","sk-cc0-18","sk-pillar-reliefs","mural","sk-corridor-a","sk-pillar-a","sk-pushkarini-b","sk-pushkarini-c","vimana","pu-street-1890s","rec-odia","pu-kalighat-cleveland","pu-temple-wall","pu-deities-19c","pu-engraving","pu-wellcome","pu-lacma-painting","pu-snana-2022","pu-snana-bedi","pu-narendra-tank","pu-gundicha","pu-snana-crowd","pu-ratha-yatra","pu-temple-tower","soundwalk"].forEach(function (k) { EXP[k] = 1; });
 
-  /* tours across temples are not part of the live book */
-  Object.keys(P).forEach(function (k) { if (/^tour-/.test(k)) delete P[k]; });
-  Object.keys(P).forEach(function (k) {
-    var p = P[k];
-    if (p.path) p.path = p.path.filter(function (c) { return !/^tour-/.test(c); });
-    if (p.body) p.body = p.body
-      .replace(/( ; )?<a href="#\/tour-[^"]+">[^<]+<\/a>( ; )?/g, function (m, a, c) { return a && c ? ' ; ' : ''; })
-      .replace(/<p class="conn"><strong>Connects to:<\/strong>\s*<\/p>/g, '');
-  });
+  /* Tours across temples. A page's crumb and Continue button follow the first path that lists it,
+     so tours go last (each stop keeps its own temple's path) unless the reader arrived from a tour
+     (?path=tour-...), in which case that tour goes first. Links inside a tour carry ?path= onward. */
+  var TOURS = Object.keys(P).filter(function (k) { return /^tour-/.test(k); });
+  var segNow = decodeURIComponent(location.pathname.replace(/\/+$/, '').split('/').pop() || '');
+  var qp = (location.search.match(/[?&]path=(tour-[\w-]+)/) || [])[1];
+  var CTX = P[segNow] && /^tour-/.test(segNow) ? segNow : (qp && P[qp] && (P[qp].path || []).indexOf(segNow) >= 0 ? qp : null);
+  (function () {
+    var keep = {}; Object.keys(P).forEach(function (k) { keep[k] = P[k]; delete P[k]; });
+    if (CTX) P[CTX] = keep[CTX];
+    Object.keys(keep).forEach(function (k) { if (TOURS.indexOf(k) < 0) P[k] = keep[k]; });
+    TOURS.forEach(function (k) { if (k !== CTX) P[k] = keep[k]; });
+  })();
 
   var SKIP = { 'index': 1, '2026-student-projects': 1, 'quest-board': 1, 'monsoon-tigers': 1, 'soundwalk': 1 };
   /* the preview's stand-in home and team pages don't exist in this form on the course site, so they reference nothing */
@@ -1023,6 +1027,7 @@ Object.values(P).forEach((p) => {
     if (slug === 'index' || slug === 'index-all') return B;
     if (slug === 'soundwalk') return B + 'soundwalk-rameswaram-srikurmam-puri';
     if (slug === 'visual-glossary') return B + 'rameswaram-visual-glossary';
+    if (CTX && P[slug] && (P[CTX].path || []).indexOf(slug) >= 0) return B + slug + '?path=' + CTX;
     return B + slug;
   };
   MT.media = function (m) { return BASE + 'media/' + m.file; };
@@ -1050,7 +1055,7 @@ Object.values(P).forEach((p) => {
   link('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&display=swap');
   var css = { skin: '', leaflet: '' };
   function getCss(url, key) { fetch(url).then(function (r) { return r.text(); }).then(function (t) { css[key] = t; ready(); }, function () { ready(); }); }
-  getCss(BASE + 'skin/skin.css?v=1796786272324', 'skin');
+  getCss(BASE + 'skin/skin.css?v=1796787771304', 'skin');
   if (needMap) { pending++; getCss('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css', 'leaflet'); }
   if (needMap) whenLoaded(script('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js'));
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', ready); else ready();
