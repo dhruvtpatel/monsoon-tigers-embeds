@@ -58,9 +58,12 @@ function navChain(slug, ctx) { const out = []; let s = slug, c = ctx;
   for (let g = 0; g < 8; g++) { const n = navParent(s, c); if (!n) break; out.unshift({ s: n.par, i: n.arr.indexOf(s), len: n.arr.length, flat: n.flat }); if (n.par === HOME) break; s = n.par; c = null; }
   return out; }
 function crumbLabel(s, up) { if (s === HOME) return (P[HOME] || {}).title || 'Monsoon Tigers'; if (SHORT[s]) return SHORT[s]; const t = navTitle(s); return up && SHORT[up] ? t.replace(new RegExp('^' + SHORT[up] + ':\\s*'), '') : t; }
-function crumbTrail(ch) { return ch.map((e, k) => `<a href="${k ? navHref(e.s, ch[k - 1].s) : href(e.s)}">${esc(crumbLabel(e.s, k ? ch[k - 1].s : null))}</a>`).join('<span class="sep">/</span>'); }
+/* every trail starts at the course's student-projects page, then the team page */
+const SP = '2026-student-projects';
+const crumbRoot = () => `<a href="${href(SP)}">HAA 81 Student Projects</a><span class="sep">/</span>`;
+function crumbTrail(ch) { return (ch.length && ch[0].s === HOME ? crumbRoot() : '') + ch.map((e, k) => `<a href="${k ? navHref(e.s, ch[k - 1].s) : href(e.s)}">${esc(crumbLabel(e.s, k ? ch[k - 1].s : null))}</a>`).join('<span class="sep">/</span>'); }
 function mediaCrumb(s) { const r = refsToMedia(s).find((k) => navChain(k, null).length);
-  if (!r) return `<div class="crumb"><span class="trail"><a href="${href(HOME)}">${esc(crumbLabel(HOME))}</a></span></div>`;
+  if (!r) return `<div class="crumb"><span class="trail">${crumbRoot()}<a href="${href(HOME)}">${esc(crumbLabel(HOME))}</a></span></div>`;
   const ch = navChain(r, null), up = ch[ch.length - 1].s;
   return `<div class="crumb"><span class="trail">${crumbTrail(ch)}<span class="sep">/</span><a href="${navHref(r, up)}">${esc(crumbLabel(r, up))}</a></span></div>`; }
 function refsToMedia(ms) { return Object.keys(P).filter((k) => !P[k].stub && mediaIn(k).includes(ms)); }
@@ -260,7 +263,7 @@ $('#q').addEventListener('input', (e) => { const q = e.target.value.trim().toLow
   R.onclick = (ev) => { if (ev.target.closest('a')) $('#srch').classList.remove('on'); }; });
 
 /* ---------- page rendering ---------- */
-function crumbFor(slug) { const ctx = navCtx(), ch = navChain(slug, ctx); if (!ch.length) return ''; const last = ch[ch.length - 1];
+function crumbFor(slug) { const ctx = navCtx(), ch = navChain(slug, ctx); if (!ch.length) return slug === HOME || (P[slug] || {}).stub ? '' : `<div class="crumb"><span class="trail">${crumbRoot()}<a href="${href(HOME)}">${esc(crumbLabel(HOME))}</a></span></div>`; const last = ch[ch.length - 1];
   const pv = navPrev(slug, ctx), nx = navNextOwn(slug, ctx).nx;
   return `<div class="crumb"><span class="trail">${crumbTrail(ch)}${last.flat ? '' : ` (${last.i + 1}/${last.len})`}</span><span class="pn">${pv ? `<a href="${navHref(pv.s, pv.par)}" title="Previous: ${esc(navTitle(pv.s))}">‹</a>` : ''}${nx ? `<a href="${navHref(nx.s, nx.par)}" title="Next: ${esc(navTitle(nx.s))}">›</a>` : ''}</span></div>`; }
 function relationships(slug) { const p = P[slug]; let h = '<section class="relationships">';
