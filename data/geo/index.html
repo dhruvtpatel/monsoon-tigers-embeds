@@ -1,21 +1,26 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Monsoon Tigers: geospatial data</title>
-<style>body{font:16px/1.55 Georgia,Times,serif;color:#222;max-width:46rem;margin:2rem auto;padding:0 1rem}h1{font:900 1.6rem Lato,Arial,sans-serif}h2{font:900 1.1rem Lato,Arial,sans-serif;margin-top:2rem}code{font-size:.9em}li{margin:.4rem 0}small{color:#555}</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Geospatial data for Monsoon Asia project</title>
+<style>body{font:16px/1.55 Georgia,Times,serif;color:#222;max-width:46rem;margin:2rem auto;padding:0 1rem}h1{font:900 1.6rem Lato,Arial,sans-serif}h2{font:900 1.1rem Lato,Arial,sans-serif;margin-top:2rem}li{margin:.5rem 0}</style>
+</head>
 <body>
-<h1>Geospatial data for Rameswaram, Puri and Srikurmam</h1>
-<p>These files support the geospatial analysis pages of <em>Monsoon Tigers</em>, part of the HAA 81 book <a href="https://scalar.fas.harvard.edu/haa-81-art-of-monsoon-asia/">The Art of Monsoon Asia</a>. We release them so that others can check, rerun and improve our estimates.</p>
+<h1>Geospatial data for Monsoon Asia project</h1>
+<p>We really enjoyed doing a geospatial analysis as part of our project, and here are the files that backed up our math. If you have any questions or comments or ideas, please get in touch at <a href="mailto:dhruvpatel@college.harvard.edu">dhruvpatel@college.harvard.edu</a>. We'd like to talk!</p>
 
 <h2>The Dhanushkodi pier</h2>
 <ul>
-<li><a href="dhanushkodi-pier.geojson">dhanushkodi-pier.geojson</a>. Our estimated pier (root to head), the 95% uncertainty circle around the root, the railway spur read from the 1963 sheet, and every evidence point with its source.</li>
-<li><a href="dhanushkodi-evidence.csv">dhanushkodi-evidence.csv</a>. The same evidence points as a table.</li>
-<li><a href="ams1963-pamban.jpg">ams1963-pamban.jpg</a> with bounds in <a href="ams1963-pamban.json">ams1963-pamban.json</a>. Pamban Island cut from U.S. Army Map Service Series U502, sheet NC 44-9, "Madura" (1963), resampled to Web Mercator. Source scan: Australian National University Open Research Repository, hdl:1885/159912, marked copyright expired.</li>
-<li><a href="georef-control-points-nc44-9.csv">georef-control-points-nc44-9.csv</a>. The 21 graticule points (corners, edge ticks and interior crosses) used to georeference the full sheet, as longitude, latitude and pixel position in the ANU scan. A second-order polynomial fit gives a leave-one-out error of 79 m (largest 136 m).</li>
+<li>In <a href="dhanushkodi-pier.geojson">dhanushkodi-pier.geojson</a>, you will find where we think the pier is located, a 270 m circle around the root of the pier that shows our 95% uncertainty, the railway spur as we read it on the 1963 sheet, and the relevant sources for all the points in question.</li>
+<li>In <a href="dhanushkodi-evidence.csv">dhanushkodi-evidence.csv</a>, we include the same evidence, except we format it as a table for ease.</li>
+<li>In <a href="ams1963-pamban.jpg">ams1963-pamban.jpg</a> and <a href="ams1963-pamban.json">ams1963-pamban.json</a>, you will find how we cut out Pamban Island from sheet NC 44-9 of the U.S. Army Map Service's Series U502, printed in 1963. We took the sheet from a scan in the Australian National University Open Research Repository and resampled it to Web Mercator.</li>
+<li>In <a href="georef-control-points-nc44-9.csv">georef-control-points-nc44-9.csv</a>, you will find the 21 graticule points that we used to line up the full sheet with real coordinates and check that it was accurate enough to use in this case. We apply a second-order polynomial fit and find a typical error of 79 m when we test each point against a fit made without it (largest 136 m).</li>
 </ul>
-<p><small>Method. Root of the pier is the end of the short line that leaves the railway at Dhanushkodi station and runs north to the north-east shore on the 1963 sheet. Head is 219.5 m (720 ft, <em>Bay of Bengal Pilot</em>, 8th ed., 1953, p. 171) beyond it, halfway between the line's own bearing and the shore normal. The uncertainty combines the georeferencing error with the U.S. National Map Accuracy Standard for 1:250,000 maps (1/50 inch at 90%). Checks: the 1963 station symbol lies 13 m from the standing station ruin, and the 1963 Land's End building lies 1.93 nmi from it, against the Pilot's "about 2 miles."</small></p>
 
 <h2>Temples as seamarks</h2>
 <ul>
-<li><a href="seamark-puri.json">seamark-puri.json</a>, <a href="seamark-rameswaram.json">seamark-rameswaram.json</a>, <a href="seamark-srikurmam.json">seamark-srikurmam.json</a>. For every seaward bearing (10° steps) and ship distance, the lowest elevation at the temple that a lookout can see, for a deck eye of 4.6 m and a masthead eye of 30 m. A tower is visible where its top elevation exceeds that value.</li>
+<li>In <a href="seamark-puri.json">seamark-puri.json</a>, <a href="seamark-rameswaram.json">seamark-rameswaram.json</a> and <a href="seamark-srikurmam.json">seamark-srikurmam.json</a>, you will find our simulations for the lowest elevation at the temple that a lookout on a passing ship can see, as we model it for every seaward bearing, in 10&deg; steps, and every distance. As part of this calculation, note that we assume the lookout's eye is 4.6 m above the water on deck and 30 m at the masthead. We also note that a tower is visible where its top elevation exceeds that value.</li>
 </ul>
-<p><small>Method. Line of sight over a sphere with standard refraction (k = 0.13, effective radius R/(1−k)), with terrain between the temple and the coast from the Copernicus DEM GLO-90 surface model (sampled every 90 m through the Open-Meteo elevation API). Points within 150 m of the temple are excluded so the temple does not hide itself. Ground level at each temple is taken from a ring of samples 300 to 800 m away. The surface model shows today's buildings and trees, not those of the 19th century. Tower heights: Puri 192 ft (<em>Bay of Bengal Pilot</em>, 1887 to 1953); Rameswaram 120 ft (Taylor 1874; Pilot 1910) and 164 ft (Pilot 1953); Srikurmam none published.</small></p>
-</body></html>
+</body>
+</html>
