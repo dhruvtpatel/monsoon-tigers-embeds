@@ -17,7 +17,7 @@ Object.entries(fixLinks).forEach(([m, o]) => Object.entries(o).forEach(([i, l]) 
 Object.assign(M.soundwalk, {
   title: 'Soundwalk: Rameswaram, Srikurmam, Puri',
   desc: 'A four-minute track built from three openly licensed recordings, one for each temple.',
-  credit: { by: 'Monsoon Tigers, from Vis M (CC BY 4.0), Ramakrishnan Murthy et al. (CC BY-SA 4.0) and Prateek Pattanaik (CC BY-SA 4.0)', lic: 'CC BY-SA 4.0', url: '#/soundwalk' },
+  credit: { by: 'Monsoon Tigers, from Vis M (CC BY 4.0), Ramakrishnan Murthy et al. (CC BY-SA 4.0), and Prateek Pattanaik (CC BY-SA 4.0)', lic: 'CC BY-SA 4.0', url: '#/soundwalk' },
   date: '2026 (assembled)', spatial: 'Rameswaram, Srikurmam and Puri', tags: ['pilgrimage', 'coastal'],
   cues: [
     { s: 0, e: 80, t: 'Rameswaram', d: 'Nadaswaram and thavil, the reed and drum heard at Tamil temple rituals.', img: 'rm-prakaram-gitakart', link: 'rm-d-corridors' },
@@ -38,10 +38,19 @@ delete M['rec-sama'];
 const US = [[/colour/g, 'color'], [/Colour/g, 'Color'], [/centre/g, 'center'], [/travelled/g, 'traveled'], [/travellers/g, 'travelers'], [/Travellers/g, 'Travelers'], [/labelled/g, 'labeled'], [/draughtsman/g, 'draftsman'], [/north-east/g, 'northeast']];
 const am = (t) => (typeof t === 'string' ? US.reduce((x, [a, b]) => x.replace(a, b), t) : t);
 Object.values(M).forEach((m) => { ['title', 'desc', 'alt', 'connects'].forEach((f) => { m[f] = am(m[f]); }); (m.annotations || []).forEach((a) => { a.t = am(a.t); a.d = am(a.d); }); });
+// Credit with a link to the repository that holds the file
+const REPO = [['commons.wikimedia.org', 'Wikimedia Commons'], ['gutenberg.org', 'Project Gutenberg'], ['archive.org', 'Internet Archive'], ['wellcomecollection.org', 'Wellcome Collection']];
+window.MT_REPO = (u) => { const r = REPO.find(([d]) => (u || '').includes(d)); return r ? r[1] : null; };
+window.MT_CREDIT = (m) => {
+  const u = m.credit.url || '', name = window.MT_REPO(u), by = m.credit.by, lic = m.credit.lic;
+  if (!name) return `${by}, ${lic}`;
+  const link = `<a href="${u}" target="_blank" rel="noopener">${name}</a>`;
+  return by.includes(name) ? `${by.replace(name, link)}, ${lic}` : `${by}, ${lic}, via ${link}`;
+};
 // Image line before Sources, as on teammates' pages
 Object.values(P).forEach((p) => {
   const m = M[p.media]; if (!m || m.kind === 'audio' || !p.body || !p.body.includes('<p class="srcs"><small>Sources: ')) return;
   if (p.type === 'path' || p.layout === 'image-header') return;
-  p.body = p.body.replace('<p class="srcs"><small>Sources: ', `<p class="srcs"><small>Image: "${m.title}." ${m.credit.by}, ${m.credit.lic}.<br>Sources: `);
+  p.body = p.body.replace('<p class="srcs"><small>Sources: ', `<p class="srcs"><small>Image: "${m.title}." ${window.MT_CREDIT(m)}.<br>Sources: `);
 });
 })();
