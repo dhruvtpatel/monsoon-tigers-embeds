@@ -1,0 +1,319 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Dhanushkodi ferry pier (estimated)",
+    "length_m": 219.5,
+    "note": "Root from the 1963 AMS sheet NC 44-9 (spur leaving the railway at the station); length and side of the island from the Bay of Bengal Pilot (1953), p. 171."
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      79.41746,
+      9.180522
+     ],
+     [
+      79.418158,
+      9.182219
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Pier root, 95% uncertainty",
+    "radius_m": 270
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       79.41746,
+       9.182952
+      ],
+      [
+       79.417887,
+       9.182915
+      ],
+      [
+       79.418302,
+       9.182805
+      ],
+      [
+       79.418691,
+       9.182626
+      ],
+      [
+       79.419042,
+       9.182383
+      ],
+      [
+       79.419346,
+       9.182084
+      ],
+      [
+       79.419592,
+       9.181737
+      ],
+      [
+       79.419773,
+       9.181353
+      ],
+      [
+       79.419884,
+       9.180944
+      ],
+      [
+       79.419922,
+       9.180522
+      ],
+      [
+       79.419884,
+       9.180099
+      ],
+      [
+       79.419773,
+       9.17969
+      ],
+      [
+       79.419592,
+       9.179306
+      ],
+      [
+       79.419346,
+       9.178959
+      ],
+      [
+       79.419042,
+       9.17866
+      ],
+      [
+       79.418691,
+       9.178417
+      ],
+      [
+       79.418302,
+       9.178238
+      ],
+      [
+       79.417887,
+       9.178128
+      ],
+      [
+       79.41746,
+       9.178091
+      ],
+      [
+       79.417032,
+       9.178128
+      ],
+      [
+       79.416618,
+       9.178238
+      ],
+      [
+       79.416229,
+       9.178417
+      ],
+      [
+       79.415877,
+       9.17866
+      ],
+      [
+       79.415574,
+       9.178959
+      ],
+      [
+       79.415328,
+       9.179306
+      ],
+      [
+       79.415146,
+       9.17969
+      ],
+      [
+       79.415035,
+       9.180099
+      ],
+      [
+       79.414998,
+       9.180522
+      ],
+      [
+       79.415035,
+       9.180944
+      ],
+      [
+       79.415146,
+       9.181353
+      ],
+      [
+       79.415328,
+       9.181737
+      ],
+      [
+       79.415574,
+       9.182084
+      ],
+      [
+       79.415877,
+       9.182383
+      ],
+      [
+       79.416229,
+       9.182626
+      ],
+      [
+       79.416618,
+       9.182805
+      ],
+      [
+       79.417032,
+       9.182915
+      ],
+      [
+       79.41746,
+       9.182952
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Railway in 1963 sheet: spur to the north-east shore"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      79.417451,
+      9.178411
+     ],
+     [
+      79.41746,
+      9.180522
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Railway station ruin",
+    "source": "OpenStreetMap node 4692047333; Wikidata Q24088770",
+    "note": "Standing ruin today",
+    "kind": "modern survey"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     79.4157,
+     9.1793
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Church ruin",
+    "source": "OpenStreetMap node 4015584676",
+    "note": "Standing ruin today",
+    "kind": "modern survey"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     79.41586,
+     9.17822
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Railway buildings, 1953",
+    "source": "Bay of Bengal Pilot, 8th ed. (1953), p. 171",
+    "note": "Given to the nearest minute, so good to about 1 km",
+    "kind": "historical text"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     79.416667,
+     9.183333
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Land's End building, 1963",
+    "source": "AMS U502 NC 44-9 (1963)",
+    "note": "Building symbol at the island tip; the Pilot puts the railway buildings about 2 miles NW of it",
+    "kind": "historical map"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     79.43816,
+     9.156078
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Main line end, 1963",
+    "source": "AMS U502 NC 44-9 (1963)",
+    "note": "End-of-track bar SE of the station",
+    "kind": "historical map"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     79.422487,
+     9.173787
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "OHM railway end",
+    "source": "OpenHistoricalMap way 202280691",
+    "note": "Single 2026 edit, no source given; line does not pass the station ruin",
+    "kind": "unsourced"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     79.415059,
+     9.185324
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Modern jetty",
+    "source": "Esri World Imagery; OSM",
+    "note": "Concrete jetty of recent date at the fishing hamlet; not the 1914 pier",
+    "kind": "modern"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     79.4157,
+     9.1864
+    ]
+   }
+  }
+ ]
+}

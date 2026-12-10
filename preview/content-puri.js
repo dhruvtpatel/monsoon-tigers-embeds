@@ -58,16 +58,21 @@ const src = {
   mohapatra2: `Ratnakar Mohapatra, "Temples of Purushottama Kshetra Puri" (PhD thesis, 2007), 322-24`,
   sb16: `Flora, "10 Things to Know about the Auspicious Debasnana Poornima," <em>Sambad English</em>, June 20, 2016`,
   vam: `Victoria and Albert Museum, "Elevation and Section of the Black Stone Pillar in Front of the East or Lion Gate," Puri, c. 1820-22, IM.191-1920`,
+  horsburgh17: `James Horsburgh, <em>India Directory, or, Directions for Sailing to and from the East Indies</em>, 2nd ed., vol. 1 (London: Black, Parbury, and Allen, 1817), 396-97`,
+  bbp87: `<em>The Bay of Bengal Pilot</em> (London: Hydrographic Office, Admiralty, 1887), 142`,
+  bbp92p: `<em>The Bay of Bengal Pilot</em>, 2nd ed. (London: Hydrographic Office, Admiralty, 1892), 163`,
+  bbp53p: `<em>Bay of Bengal Pilot</em>, 8th ed. (London: Hydrographic Department, Admiralty, 1953), 218`,
+  glo90: `European Space Agency, Copernicus DEM GLO-90 (2021), accessed through the Open-Meteo elevation API, December 2026`,
 };
 pg(PU, { title: 'Jagannatha Temple, Puri', layout: 'image-header', header: 'pu-temple-night',
   desc: `A temple honoring Jagannatha, a form of Vishnu, on the Odisha coast of the Bay of Bengal.`,
-  path: ['puri-history', 'puri-geography-and-water', 'puri-gallery-tour', 'puri-temple-design', 'puri-visual-glossary'],
+  path: ['puri-history', 'puri-geography-and-water', 'puri-gallery-tour', 'puri-temple-design', 'puri-visual-glossary', 'puri-geospatial-analysis'],
   tags: ['vishnu', 'eastern-ganga', 'pilgrimage', 'coastal', 'bay-of-bengal', 'wells'],
   meta: { 'dcterms:temporal': '1136 - 1230', 'dcterms:date': 'Begun under Chodaganga, 12th c.; Jagannatha made state god 1230', 'dcterms:coverage': CO, 'dcterms:spatial': 'Puri, Odisha' },
   body: `${lede(`The story of Jagannatha, an avatar of Hindu god Vishnu, begins in a forest. According to the temple's legend, which we learned chiefly from a priest at the site, a Sabara chief named Viswavasu worshipped the god in secret as Nila Madhava before a king brought him to Puri. By 1230 at the latest, the Eastern Ganga king Anangabhima III had dedicated his kingdom to Jagannatha and ruled as the god's deputy. That's a shift that historian Hermann Kulke has traced in detail.`)}
 <p>Water plays an important role in regulating time at Jagannatha temple. Every year in the month of June, priests bathe the three wooden gods in public in front of everyone with 108 pots with water drawn from a single well. After the ritual bathing, the gods are said to fall ill and as a result, be hidden for about two weeks. In that sense, the bath is a double-edged sword: it puts the gods on display and also removes them from view.</p>
 <x-widget type="map" nodes="puri-geography-and-water*" cap="Places tied to Puri by water and by its kings."></x-widget>
-<h3>Explore</h3><x-widget type="cards" items="puri-history,puri-geography-and-water,puri-gallery-tour,puri-temple-design,puri-visual-glossary"></x-widget>
+<h3>Explore</h3><x-widget type="cards" items="puri-history,puri-geography-and-water,puri-gallery-tour,puri-temple-design,puri-visual-glossary,puri-geospatial-analysis"></x-widget>
 <h3>Where to next?</h3>
 <x-sail items="konark-sun-temple|Sail up the coast to Konark;sri-kurmanatha-swamy-temple-srikurmam|Sail south to Srikurmam;shore-temple-mamallapuram|Sail south to Mamallapuram;ramanathaswamy-temple-rameswaram|Sail south to Rameswaram;mt-trincomalee|Sail south to Trincomalee;prambanan-temple-java|Sail east to Java, then trek inland to Prambanan;monsoon-tigers|Back to the map|back"></x-sail>
 ${S(src.kulke78, src.kulke81, src.starza, src.cult, src.eck, src.odr07, src.snana)}` });
@@ -127,6 +132,23 @@ pg('pu-h-2022', { title: 'June 2022: Snana Yatra', parent: 'puri-history', media
   meta: { 'dcterms:temporal': '2022', 'dcterms:date': '14 June 2022', 'dcterms:coverage': CO, 'dcterms:spatial': 'Snana Mandapa, Jagannatha Temple' },
   body: `<x-media s="pu-snana-2022" size="medium" cap="desc"></x-media><p>In 2020 and 2021 the bath was held without the public because of the Covid-19 pandemic. In June 2022, devotees were let back in, and more than 200,000 gathered to watch. After the bath the gods were dressed in the Hati Besha, the elephant costume of the day.</p>${CN(L('pu-d-snana', 'Snana Yatra'))}${S(src.op22, src.snana)}` });
 
+pg('puri-geospatial-analysis', { title: 'Puri: Geospatial analysis', parent: PU, media: 'pu-beach-fishermen', tags: ['coastal', 'bay-of-bengal'],
+  desc: `How far out at sea sailors could see the temple's tower, tested against the sailing directions.`,
+  meta: { 'dcterms:temporal': '1817 - 1953', 'dcterms:date': '1817-1953 (sources); 2026 (analysis)', 'dcterms:coverage': CO, 'dcterms:spatial': 'Puri and the sea to its south' },
+  body: `${lede(`Sailors used the tower at Puri to find the coast long before they could see the coast itself. In this section, we test what the old sailing directions say about it against the curve of the earth and the land between the temple and the sea.`)}
+<h3>What the sailing directions say</h3>
+<p>In his <em>India Directory</em> of 1817, James Horsburgh, the East India Company's hydrographer, describes the "Jaggernaut Pagodas" as three large conical buildings crowned with white domes, standing a little inland on low ground. Discussing them alongside the Black Pagoda at Konark, he writes that they "may be seen 6 leagues in clear weather," and that when first discerned they "resemble ships under sail."</p>
+<p>The Admiralty's <em>Bay of Bengal Pilot</em> gives the western tower a height of 192 feet in 1887 and repeats that figure through its 1953 edition. The 1887 Pilot adds that ships used it "as a landmark for making the coast," particularly in the southwest monsoon.</p>
+<h3>Testing Horsburgh</h3>
+<p>To test Horsburgh, we built a line-of-sight model. We placed ships every 10 degrees around the temple and every 250 meters out to sea, and for each one we computed how much of the tower a lookout could see. The model accounts for the curve of the earth, the normal bending of light near the sea, and today's ground and buildings from the European Space Agency's Copernicus elevation model.</p>
+<p>The result fits his account closely. From a deck 15 feet above the water, the tip of the tower clears the horizon about 40 kilometers out, or 21.7 nautical miles. Six leagues is 18 nautical miles, or 33.3 kilometers. At that distance the lowest 43 meters of the temple and the ground beneath it sit below the horizon, so a sailor sees only the top 28 meters of the tower, almost exactly its upper half.</p>
+<p>In other words, a sailor 6 leagues out would see a white, tapering shape rising from the sea with nothing beneath it. Sailors call a ship in that position "hull down," because only its sails show above the horizon, which may explain why Horsburgh compared the pagodas to ships under sail. From the masthead, about 30 meters up, the same tower shows almost whole at 6 leagues and stays in sight to about 53 kilometers.</p>
+<x-embed src="widgets/seamark.html?site=puri" h="440" cap="Drag the slider to sail away from Puri, and switch between a lookout on deck and one at the masthead. The dashed ring marks Horsburgh's 6 leagues."></x-embed>
+<h3>What the model leaves out</h3>
+<p>It's important to note that the model uses today's town rather than the Puri of 1817. The elevation data include modern buildings and trees, which hide the lowest few meters of the tower from ships offshore. We also can't model haze, and Horsburgh himself limits his 6 leagues to clear weather. In that sense, the tower worked as a seamark only as far as the sea air allowed.</p>
+<h3>Data and methods</h3>
+<p>The visibility results are available as <a href="https://dhruvtpatel.github.io/monsoon-tigers-embeds/data/geo/index.html" target="_blank" rel="noopener">downloadable files ↗</a>. The model assumes a refraction coefficient of 0.13, a lookout 4.6 meters above the sea on deck and 30 meters at the masthead, and the Pilot's 192 feet for the tower. We set the ground at 13 meters above sea level, the lower quarter of elevations we sampled 300 to 800 meters from the temple.</p>
+${CN(L('rameswaram-geospatial-analysis', 'Rameswaram: Geospatial analysis'), L('srikurmam-geospatial-analysis', 'Srikurmam: Geospatial analysis'), L('pu-g-sea', 'The sea'))}${S(src.horsburgh17, src.bbp87, src.bbp92p, src.bbp53p, src.glo90)}` });
 pg('puri-geography-and-water', { title: 'Puri: Geography and water', type: 'path', parent: PU, media: 'pu-atharanala', desc: `The temple, its well, its tanks and the sea.`,
   path: ['pu-g-temple', 'pu-g-well', 'pu-g-kitchen', 'pu-g-narendra', 'pu-g-gundicha', 'pu-g-atharanala', 'pu-g-sea', 'pu-g-konark', 'pu-g-srikurmam'],
   meta: { 'dcterms:temporal': '1136 - 2022', 'dcterms:coverage': CO, 'dcterms:spatial': 'Puri, Odisha' },

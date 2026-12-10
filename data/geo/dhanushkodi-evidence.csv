@@ -1,0 +1,10 @@
+feature,lat,lon,source,note,kind
+Pier root (estimate),9.180522,79.41746,This study,"End of the short spur that leaves the railway at Dhanushkodi station on AMS U502 NC 44-9 (1963), georeferenced from 21 graticule points",estimate
+Pier head (estimate),9.182219,79.418158,This study,"219.5 m (720 ft, 1953 Pilot) from the root, between the spur bearing and the shore normal",estimate
+Railway station ruin,9.1793,79.4157,OpenStreetMap node 4692047333; Wikidata Q24088770,Standing ruin today,modern survey
+Church ruin,9.17822,79.41586,OpenStreetMap node 4015584676,Standing ruin today,modern survey
+"Railway buildings, 1953",9.183333,79.416667,"Bay of Bengal Pilot, 8th ed. (1953), p. 171","Given to the nearest minute, so good to about 1 km",historical text
+"Land's End building, 1963",9.156078,79.43816,AMS U502 NC 44-9 (1963),Building symbol at the island tip; the Pilot puts the railway buildings about 2 miles NW of it,historical map
+"Main line end, 1963",9.173787,79.422487,AMS U502 NC 44-9 (1963),End-of-track bar SE of the station,historical map
+OHM railway end,9.185324,79.415059,OpenHistoricalMap way 202280691,"Single 2026 edit, no source given; line does not pass the station ruin",unsourced
+Modern jetty,9.1864,79.4157,Esri World Imagery; OSM,Concrete jetty of recent date at the fishing hamlet; not the 1914 pier,modern

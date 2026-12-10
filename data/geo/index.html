@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Monsoon Tigers: geospatial data</title>
+<style>body{font:16px/1.55 Georgia,Times,serif;color:#222;max-width:46rem;margin:2rem auto;padding:0 1rem}h1{font:900 1.6rem Lato,Arial,sans-serif}h2{font:900 1.1rem Lato,Arial,sans-serif;margin-top:2rem}code{font-size:.9em}li{margin:.4rem 0}small{color:#555}</style></head>
+<body>
+<h1>Geospatial data for Rameswaram, Puri and Srikurmam</h1>
+<p>These files support the geospatial analysis pages of <em>Monsoon Tigers</em>, part of the HAA 81 book <a href="https://scalar.fas.harvard.edu/haa-81-art-of-monsoon-asia/">The Art of Monsoon Asia</a>. We release them so that others can check, rerun and improve our estimates.</p>
+
+<h2>The Dhanushkodi pier</h2>
+<ul>
+<li><a href="dhanushkodi-pier.geojson">dhanushkodi-pier.geojson</a>. Our estimated pier (root to head), the 95% uncertainty circle around the root, the railway spur read from the 1963 sheet, and every evidence point with its source.</li>
+<li><a href="dhanushkodi-evidence.csv">dhanushkodi-evidence.csv</a>. The same evidence points as a table.</li>
+<li><a href="ams1963-pamban.jpg">ams1963-pamban.jpg</a> with bounds in <a href="ams1963-pamban.json">ams1963-pamban.json</a>. Pamban Island cut from U.S. Army Map Service Series U502, sheet NC 44-9, "Madura" (1963), resampled to Web Mercator. Source scan: Australian National University Open Research Repository, hdl:1885/159912, marked copyright expired.</li>
+<li><a href="georef-control-points-nc44-9.csv">georef-control-points-nc44-9.csv</a>. The 21 graticule points (corners, edge ticks and interior crosses) used to georeference the full sheet, as longitude, latitude and pixel position in the ANU scan. A second-order polynomial fit gives a leave-one-out error of 79 m (largest 136 m).</li>
+</ul>
+<p><small>Method. Root of the pier is the end of the short line that leaves the railway at Dhanushkodi station and runs north to the north-east shore on the 1963 sheet. Head is 219.5 m (720 ft, <em>Bay of Bengal Pilot</em>, 8th ed., 1953, p. 171) beyond it, halfway between the line's own bearing and the shore normal. The uncertainty combines the georeferencing error with the U.S. National Map Accuracy Standard for 1:250,000 maps (1/50 inch at 90%). Checks: the 1963 station symbol lies 13 m from the standing station ruin, and the 1963 Land's End building lies 1.93 nmi from it, against the Pilot's "about 2 miles."</small></p>
+
+<h2>Temples as seamarks</h2>
+<ul>
+<li><a href="seamark-puri.json">seamark-puri.json</a>, <a href="seamark-rameswaram.json">seamark-rameswaram.json</a>, <a href="seamark-srikurmam.json">seamark-srikurmam.json</a>. For every seaward bearing (10° steps) and ship distance, the lowest elevation at the temple that a lookout can see, for a deck eye of 4.6 m and a masthead eye of 30 m. A tower is visible where its top elevation exceeds that value.</li>
+</ul>
+<p><small>Method. Line of sight over a sphere with standard refraction (k = 0.13, effective radius R/(1−k)), with terrain between the temple and the coast from the Copernicus DEM GLO-90 surface model (sampled every 90 m through the Open-Meteo elevation API). Points within 150 m of the temple are excluded so the temple does not hide itself. Ground level at each temple is taken from a ring of samples 300 to 800 m away. The surface model shows today's buildings and trees, not those of the 19th century. Tower heights: Puri 192 ft (<em>Bay of Bengal Pilot</em>, 1887 to 1953); Rameswaram 120 ft (Taylor 1874; Pilot 1910) and 164 ft (Pilot 1953); Srikurmam none published.</small></p>
+</body></html>

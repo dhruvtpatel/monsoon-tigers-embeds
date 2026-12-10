@@ -1,0 +1,104 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Temple as seamark</title>
+<link rel="stylesheet" href="w.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+.wrap{position:absolute;inset:0 0 44px 0;display:grid;grid-template-columns:1fr 1fr}
+@media (max-width:620px){.wrap{grid-template-columns:1fr;grid-template-rows:1fr 1fr}}
+#map{position:relative;background:#1b1b1b}
+#view{position:relative;overflow:hidden}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.leaflet-container{font:12px/1.4 Lato,Arial,sans-serif}
+.ctl input[type=range]{width:130px;accent-color:#4fa3d1}
+.ctl select{background:#1e1e1e;color:#ddd;border:1px solid #555;font:700 11px Lato;padding:6px}
+.vlbl{position:absolute;left:10px;top:10px;right:10px;font:700 10px/1.35 Lato;letter-spacing:.06em;text-transform:uppercase;color:#123;pointer-events:none}
+.vlbl span{display:inline-block;background:rgba(255,255,255,.8);padding:5px 7px}
+.read{position:absolute;left:10px;right:10px;bottom:10px;color:#fff;font:14px/1.4 Georgia,Times,serif;text-shadow:0 1px 3px #000,0 0 10px rgba(0,0,0,.7);pointer-events:none}
+.key{position:absolute;right:8px;bottom:24px;z-index:500;background:rgba(30,30,30,.85);color:#ddd;font:11px/1.5 Lato;padding:5px 8px}
+.key i{display:inline-block;width:14px;height:8px;margin-right:5px;vertical-align:middle}
+</style></head>
+<body>
+<div class="wrap"><div id="map"><div class="key" id="key"></div></div><div id="view"><canvas id="cv"></canvas><div class="vlbl"><span id="vt">Lookout view</span></div><div class="read" id="rd"></div></div></div>
+<div class="ctl">
+  <input type="range" id="dist" min="2" max="60" step="0.25" value="20" aria-label="Distance from the temple in kilometers">
+  <button class="g" id="eye">Deck · 4.6 m</button>
+  <span id="hwrap"></span>
+  <div class="st" id="st"></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+const q = new URLSearchParams(location.search), site = q.get('site') || 'puri', $ = (s) => document.querySelector(s);
+const R = 6371008.8, NM = 1852;
+let D, eye = 'deck', H = null, hypo = 25, map, polys = [], ship, sight;
+const dest = (lat, lon, brg, d) => { const p1 = lat * Math.PI / 180, l1 = lon * Math.PI / 180, b = brg * Math.PI / 180, dd = d / R;
+  const p2 = Math.asin(Math.sin(p1) * Math.cos(dd) + Math.cos(p1) * Math.sin(dd) * Math.cos(b));
+  const l2 = l1 + Math.atan2(Math.sin(b) * Math.sin(dd) * Math.cos(p1), Math.cos(dd) - Math.sin(p1) * Math.sin(p2));
+  return [p2 * 180 / Math.PI, l2 * 180 / Math.PI]; };
+function zmin(rows, d) { // interpolate lowest visible elevation at the temple for a ship at distance d (m)
+  if (!rows.length || d < rows[0][0]) return null;
+  for (let i = 1; i < rows.length; i++) if (rows[i][0] >= d) { const [a, za] = rows[i - 1], [b, zb] = rows[i]; return za + (zb - za) * (d - a) / (b - a); }
+  return null; }
+const RE = () => R / (1 - D.k);
+const horizonOnly = (e, d) => { const rh = Math.sqrt(2 * RE() * e); return d > rh ? (d - rh) ** 2 / (2 * RE()) : 0; };
+const towerH = () => H == null ? hypo : D.heights[H];
+const topZ = () => D.ground + towerH();
+function maxRange(rows) { let m = 0; const t = topZ(); for (const [d, z] of rows) if (t - z > 0) m = d; return m; }
+
+function drawPolys() {
+  polys.forEach((p) => p.remove()); polys = [];
+  const bs = Object.keys(D.bearings).map(Number).sort((a, b) => a - b);
+  for (const [ename, style] of [['masthead', { color: '#e0b100', weight: 1.5, dashArray: '5 5', fillOpacity: 0.06 }], ['deck', { color: '#4fa3d1', weight: 2, fillOpacity: 0.22 }]]) {
+    let run = [];
+    const flush = () => { if (run.length > 1) polys.push(L.polygon([[D.lat, D.lon], ...run], style).addTo(map)); run = []; };
+    bs.forEach((b, i) => { if (i && b - bs[i - 1] > 10) flush(); const m = maxRange(D.bearings[b][ename]); if (m > 0) run.push(dest(D.lat, D.lon, b, m)); else flush(); });
+    flush(); }
+  (D.marks || []).forEach((mk) => polys.push(L.circle([D.lat, D.lon], { radius: mk.km * 1000, color: '#fff', weight: 1, dashArray: '2 4', fill: false }).bindTooltip(mk.label).addTo(map)));
+}
+const SHAPES = { // outline as [x, y] with x in [-0.5, 0.5] of width, y in [0, 1] of height; aspect = width / height
+  rekha: { a: 0.45, pts: [[-.5, 0], [-.5, .35], [-.48, .5], [-.43, .62], [-.35, .72], [-.25, .8], [-.2, .83], [-.27, .84], [-.27, .87], [-.12, .88], [-.1, .9], [-.07, .94], [-.02, .955], [-.02, 1], [.02, 1], [.02, .955], [.07, .94], [.1, .9], [.12, .88], [.27, .87], [.27, .84], [.2, .83], [.25, .8], [.35, .72], [.43, .62], [.48, .5], [.5, .35], [.5, 0]] },
+  gopuram: { a: 0.62, pts: [[-.5, 0], [-.5, .22], [-.44, .24], [-.28, .86], [-.3, .88], [-.27, .94], [-.15, .97], [-.08, .98], [-.06, 1], [.06, 1], [.08, .98], [.15, .97], [.27, .94], [.3, .88], [.28, .86], [.44, .24], [.5, .22], [.5, 0]] },
+  vimana: { a: 0.8, pts: [[-.5, 0], [-.5, .4], [-.42, .42], [-.42, .5], [-.34, .52], [-.34, .6], [-.26, .62], [-.26, .7], [-.2, .72], [-.24, .78], [-.18, .88], [-.06, .93], [-.03, 1], [.03, 1], [.06, .93], [.18, .88], [.24, .78], [.2, .72], [.26, .7], [.26, .62], [.34, .6], [.34, .52], [.42, .5], [.42, .42], [.5, .4], [.5, 0]] },
+};
+function drawView() {
+  const cv = $('#cv'), r = cv.getBoundingClientRect(), dpr = devicePixelRatio || 1; cv.width = r.width * dpr; cv.height = r.height * dpr;
+  const c = cv.getContext('2d'); c.scale(dpr, dpr); const W = r.width, Hh = r.height, yh = Hh * 0.66;
+  let g = c.createLinearGradient(0, 0, 0, yh); g.addColorStop(0, '#9cc6dd'); g.addColorStop(1, '#e8f1f4'); c.fillStyle = g; c.fillRect(0, 0, W, yh);
+  g = c.createLinearGradient(0, yh, 0, Hh); g.addColorStop(0, '#3b7d9c'); g.addColorStop(1, '#1d4a61'); c.fillStyle = g; c.fillRect(0, yh, W, Hh - yh);
+  const d = +$('#dist').value * 1000, rows = D.bearings[D.main][eye], zm = zmin(rows, d), th = towerH(), t = topZ();
+  const maxT = H == null ? Math.max(60, th) : Math.max(...Object.values(D.heights));
+  const s = (yh - 34) / (maxT + D.ground), sh = SHAPES[D.shape], tw = th * sh.a * s, x0 = W / 2;
+  const Y = (z) => yh - (z - (zm ?? 0)) * s;
+  const path = () => { c.beginPath(); sh.pts.forEach(([px, py], i) => { const X = x0 + px * tw, YY = Y(D.ground + py * th); i ? c.lineTo(X, YY) : c.moveTo(X, YY); }); c.closePath(); };
+  if (zm == null) { $('#rd').textContent = 'Move farther out: this distance is on land or inside the reef.'; return; }
+  // hidden part: dashed ghost below the line of sight
+  c.save(); c.beginPath(); c.rect(0, yh, W, Hh - yh); c.clip(); path(); c.setLineDash([4, 4]); c.strokeStyle = 'rgba(255,255,255,.55)'; c.lineWidth = 1; c.stroke(); c.restore();
+  // visible part
+  c.save(); c.beginPath(); c.rect(0, 0, W, yh); c.clip(); path(); c.fillStyle = '#f4efe2'; c.fill(); c.strokeStyle = '#7a6a50'; c.lineWidth = 1; c.stroke(); c.restore();
+  const hor = horizonOnly(D.eyes[eye], d), land = zm > hor + 1.5;
+  c.strokeStyle = '#123'; c.lineWidth = 1.2; c.beginPath(); c.moveTo(0, yh); c.lineTo(W, yh); c.stroke();
+  if (land) { c.fillStyle = 'rgba(90,80,55,.85)'; c.fillRect(0, yh - 3, W, 3); }
+  const vis = Math.max(0, Math.min(th, t - zm)), arc = vis / d * 180 / Math.PI * 60;
+  $('#rd').innerHTML = vis > 0 ? `<b>${vis.toFixed(0)} m</b> of ${th.toFixed(1)} m showing${land ? ', the rest hidden by the land, trees and buildings between the temple and the sea' : ', the rest below the horizon'}. About ${arc.toFixed(1)}′ tall to the eye.`
+    : `The whole tower is ${land ? 'hidden by the land, trees and buildings' : 'below the horizon'}. It would need to rise <b>${Math.max(0, zm - D.ground).toFixed(0)} m</b> above the ground to show.`;
+}
+function update() {
+  const d = +$('#dist').value * 1000; const p = dest(D.lat, D.lon, D.main, d);
+  ship.setLatLng(p); sight.setLatLngs([[D.lat, D.lon], p]);
+  const rows = D.bearings[D.main][eye], zm = zmin(rows, d), th = towerH();
+  $('#st').innerHTML = `<b>${(d / 1000).toFixed(1)} km</b> (${(d / NM).toFixed(1)} nmi, ${(d / NM / 3).toFixed(1)} leagues) offshore · ${eye === 'deck' ? 'deck, 4.6 m' : 'masthead, 30 m'} · ${H == null ? 'hypothetical ' : ''}${th.toFixed(1)} m tower`;
+  drawView(); }
+fetch('../data/geo/seamark-' + site + '.json').then((r) => r.json()).then((d) => {
+  D = d; const hs = Object.keys(D.heights);
+  if (hs.length) { H = hs[hs.length - 1]; if (hs.length > 1) { $('#hwrap').innerHTML = `<select id="hsel" aria-label="Tower height source">${hs.map((h) => `<option${h === H ? ' selected' : ''}>${h}</option>`).join('')}</select>`; $('#hsel').onchange = (e) => { H = e.target.value; drawPolys(); update(); }; } }
+  else { $('#hwrap').innerHTML = `<label style="font:700 11px Lato;color:#ccc">Try a height <input type="range" id="hyp" min="5" max="70" step="1" value="${hypo}" style="width:90px;vertical-align:middle" aria-label="Hypothetical tower height in meters"></label>`; $('#hyp').oninput = (e) => { hypo = +e.target.value; drawPolys(); update(); }; }
+  $('#vt').textContent = 'Lookout view, ' + D.name.split(',')[0];
+  map = L.map('map', { zoomControl: true, attributionControl: true }).setView([D.lat, D.lon], 8);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '© OpenStreetMap contributors' }).addTo(map);
+  L.circleMarker([D.lat, D.lon], { radius: 6, color: '#fff', weight: 2, fillColor: '#a70003', fillOpacity: 1 }).bindTooltip(D.name).addTo(map);
+  ship = L.circleMarker([D.lat, D.lon], { radius: 5, color: '#123', weight: 2, fillColor: '#fff', fillOpacity: 1 }).bindTooltip('Ship').addTo(map);
+  sight = L.polyline([], { color: '#fff', weight: 1.5, dashArray: '3 4' }).addTo(map);
+  $('#key').innerHTML = `<div><i style="background:rgba(79,163,209,.45);border:1px solid #4fa3d1"></i>seen from the deck</div><div><i style="border:1px dashed #e0b100"></i>seen from the masthead</div>`;
+  drawPolys(); update();
+  $('#dist').oninput = update; $('#eye').onclick = () => { eye = eye === 'deck' ? 'masthead' : 'deck'; $('#eye').textContent = eye === 'deck' ? 'Deck · 4.6 m' : 'Masthead · 30 m'; update(); };
+  addEventListener('resize', drawView);
+});
+</script></body></html>
