@@ -22,6 +22,47 @@ function mediaIn(slug) { const p = P[slug]; if (!p) return []; const b = p.body 
   return [...out]; }
 function firstMedia(slug) { return mediaIn(slug)[0]; }
 function parentsOf(slug) { return Object.keys(P).filter((k) => (P[k].path || []).includes(slug)); }
+/* ---------- navigation: every page sits under Monsoon Tigers, and Continue always leads on ---------- */
+const SCALAR_BOOK = 'https://scalar.fas.harvard.edu/haa-81-art-of-monsoon-asia/';
+/* the team path on the course site, in its order (teammates' temples are native Scalar pages) */
+const TEAM = [['mt-trincomalee', 'Trincomalee'], ['konark-sun-temple', 'Konark Sun Temple'], ['shore-temple-mamallapuram', 'Shore Temple, Mamallapuram'], ['prambanan-temple-java', 'Prambanan Temple, Java'], ['jagannatha-temple-puri', 'Jagannatha Temple, Puri'], ['sri-kurmanatha-swamy-temple-srikurmam', 'Sri Kurmanatha Swamy Temple, Srikurmam'], ['ramanathaswamy-temple-rameswaram', 'Ramanathaswamy Temple, Rameswaram'], ['mt-nagapattinam', 'Nagapattinam: Kayarohanaswamy Temple and Chudamani Vihara']];
+const TEAM_S = TEAM.map((t) => t[0]);
+const EXTRAS = ['tour-water', 'tour-ramayana', 'tour-monsoon', 'soundwalk'].filter((k) => P[k]);
+const SHORT = { 'ramanathaswamy-temple-rameswaram': 'Rameswaram', 'sri-kurmanatha-swamy-temple-srikurmam': 'Srikurmam', 'jagannatha-temple-puri': 'Puri' };
+const GLOSS = {}; Object.keys(P).forEach((k) => { const g = (P[k].body || '').match(/type="glossary" terms="([^"]+)"/); if (g) GLOSS[k] = g[1].split(',').map((t) => 'term-' + t.trim()).filter((t) => P[t]); });
+const navCtx = () => (window.MT && window.MT.ctx) || null;
+const hrefIn = (slug, par) => (window.MT && window.MT.hrefIn ? window.MT.hrefIn(slug, par) : href(slug));
+const navTitle = (s) => (P[s] ? P[s].title : ((TEAM.find((t) => t[0] === s) || [])[1] || titleOf(s) || s));
+const navExt = (s) => !P[s] && !TEAM_S.includes(s);
+const navOk = (s) => !!(P[s] || TEAM_S.includes(s) || (window.EXT || {})[s]);
+const navHref = (s, par) => (P[s] ? hrefIn(s, par) : TEAM_S.includes(s) ? SCALAR_BOOK + s + '?path=' + HOME : (((window.EXT || {})[s] || {}).url || href(s)));
+/* the list a page sits in: the team path for temples, the tours row for tours, a glossary for terms, else its path (the one in ?path= if it has several) */
+function navParent(slug, ctx) {
+  if (TEAM_S.includes(slug)) return { par: HOME, arr: TEAM_S };
+  if (EXTRAS.includes(slug)) return { par: HOME, arr: EXTRAS, flat: true };
+  if (/^term-/.test(slug)) { const gs = Object.keys(GLOSS).filter((g) => GLOSS[g].includes(slug)); const g = gs.includes(ctx) ? ctx : gs[0]; return g ? { par: g, arr: GLOSS[g] } : null; }
+  const all = parentsOf(slug).filter((k) => k !== HOME), live = all.filter((k) => !P[k].stub), ps = live.length ? live : all;
+  const par = ps.includes(ctx) ? ctx : ps[0]; return par ? { par, arr: P[par].path } : null; }
+/* next page: the next item in the list, or else the item after the list itself (next section, then next temple) */
+function navNext(slug, ctx) { const n = navParent(slug, ctx); if (!n) return null;
+  const s = n.arr.slice(n.arr.indexOf(slug) + 1).find(navOk); if (s) return { s, par: n.par };
+  if (n.par === HOME) return null;
+  const u = navNext(n.par, null); return u ? { s: u.s, par: u.par, from: n.par } : null; }
+function navNextOwn(slug, ctx) { let nx = navNext(slug, ctx); const side = [];
+  for (let g = 0; g < 20 && nx && navExt(nx.s); g++) { side.push(nx); nx = navNext(nx.s, nx.par); }
+  return { nx, side }; }
+function navPrev(slug, ctx) { const n = navParent(slug, ctx); if (!n) return null;
+  const s = n.arr.slice(0, n.arr.indexOf(slug)).reverse().find(navOk); if (s) return { s, par: n.par };
+  if (n.par === HOME) return null; const up = navParent(n.par, null); return { s: n.par, par: up ? up.par : null }; }
+function navChain(slug, ctx) { const out = []; let s = slug, c = ctx;
+  for (let g = 0; g < 8; g++) { const n = navParent(s, c); if (!n) break; out.unshift({ s: n.par, i: n.arr.indexOf(s), len: n.arr.length, flat: n.flat }); if (n.par === HOME) break; s = n.par; c = null; }
+  return out; }
+function crumbLabel(s, up) { if (s === HOME) return (P[HOME] || {}).title || 'Monsoon Tigers'; if (SHORT[s]) return SHORT[s]; const t = navTitle(s); return up && SHORT[up] ? t.replace(new RegExp('^' + SHORT[up] + ':\\s*'), '') : t; }
+function crumbTrail(ch) { return ch.map((e, k) => `<a href="${k ? navHref(e.s, ch[k - 1].s) : href(e.s)}">${esc(crumbLabel(e.s, k ? ch[k - 1].s : null))}</a>`).join('<span class="sep">/</span>'); }
+function mediaCrumb(s) { const r = refsToMedia(s).find((k) => navChain(k, null).length);
+  if (!r) return `<div class="crumb"><span class="trail"><a href="${href(HOME)}">${esc(crumbLabel(HOME))}</a></span></div>`;
+  const ch = navChain(r, null), up = ch[ch.length - 1].s;
+  return `<div class="crumb"><span class="trail">${crumbTrail(ch)}<span class="sep">/</span><a href="${navHref(r, up)}">${esc(crumbLabel(r, up))}</a></span></div>`; }
 function refsToMedia(ms) { return Object.keys(P).filter((k) => !P[k].stub && mediaIn(k).includes(ms)); }
 function taggedWith(key) { const pages = Object.keys(P).filter((k) => (P[k].tags || []).includes(key) && !/^t\d\d$/.test(k)); const media = Object.keys(M).filter((k) => M[k].kind !== 'audio' && (M[k].tags || []).includes(key)); return { pages, media }; }
 
@@ -219,16 +260,15 @@ $('#q').addEventListener('input', (e) => { const q = e.target.value.trim().toLow
   R.onclick = (ev) => { if (ev.target.closest('a')) $('#srch').classList.remove('on'); }; });
 
 /* ---------- page rendering ---------- */
-function crumbFor(slug) { const par = parentsOf(slug).find((k) => P[k].type === 'path'); if (!par) return ''; const arr = P[par].path, i = arr.indexOf(slug);
-  const prev = P[arr[i - 1]] ? arr[i - 1] : null, next = P[arr[i + 1]] ? arr[i + 1] : null;
-  return `<div class="crumb"><a href="${href(par)}">${esc(P[par].title)} (${i + 1}/${arr.length})</a><span class="pn">${prev ? `<a href="${href(prev)}" title="Previous: ${esc(P[prev].title)}">‹</a>` : ''}${next ? `<a href="${href(next)}" title="Next: ${esc(P[next].title)}">›</a>` : ''}</span></div>`; }
+function crumbFor(slug) { const ctx = navCtx(), ch = navChain(slug, ctx); if (!ch.length) return ''; const last = ch[ch.length - 1];
+  const pv = navPrev(slug, ctx), nx = navNextOwn(slug, ctx).nx;
+  return `<div class="crumb"><span class="trail">${crumbTrail(ch)}${last.flat ? '' : ` (${last.i + 1}/${last.len})`}</span><span class="pn">${pv ? `<a href="${navHref(pv.s, pv.par)}" title="Previous: ${esc(navTitle(pv.s))}">‹</a>` : ''}${nx ? `<a href="${navHref(nx.s, nx.par)}" title="Next: ${esc(navTitle(nx.s))}">›</a>` : ''}</span></div>`; }
 function relationships(slug) { const p = P[slug]; let h = '<section class="relationships">';
   if (p.type === 'path' && p.path) { const E = window.EXT || {}; const lk = (c) => P[c] ? `<a href="${href(c)}">${esc(P[c].title)}</a>` : `<a href="${E[c].url}" target="_blank" rel="noopener">${esc(E[c].title)} ↗</a>`;
-    h += `<h1>Contents</h1><ol>${p.path.map((c) => `<li>${lk(c)}</li>`).join('')}</ol>${P[p.path[0]] ? `<a class="nav_btn" href="${href(p.path[0])}">Begin with "${esc(P[p.path[0]].title)}"</a>` : ''}`; }
-  const par = parentsOf(slug).find((k) => P[k].type === 'path');
-  if (par) { const arr = P[par].path, i = arr.indexOf(slug), next = arr[i + 1];
-    const nt = next && (P[next] ? P[next].title : (window.EXT[next] || {}).title); const nh = next && (P[next] ? href(next) : window.EXT[next].url);
-    h += `<div style="margin-top:14px">${next ? `<a class="nav_btn" href="${nh}"${P[next] ? '' : ' target="_blank" rel="noopener"'}>Continue to "${esc(nt)}"${P[next] ? '' : ' ↗'}</a>` : `<span style="font:14px Lato;color:#666;margin-right:10px">End of path "${esc(P[par].title)}".</span><a class="nav_btn sec" href="${href(par)}">Return to "${esc(P[par].title)}"</a>`}${par === 'guided-tour' && !next ? `<a class="nav_btn" href="#/gallery">Back to the gallery</a>` : ''}</div>`; }
+    h += `<h1>Contents</h1><div class="ctoc">${p.path.map((c, i) => { const ext = !P[c], im = thumbOf(c); return `<a class="ctocard" href="${ext ? E[c].url : hrefIn(c, slug)}"${ext ? ' target="_blank" rel="noopener"' : ''}><span class="ctocard-img">${im ? `<img src="${im}" alt="" loading="lazy">` : ''}</span><span class="ctocard-b"><span class="ctocard-n">${i + 1}</span><span class="ctocard-t">${esc(ext ? E[c].title : P[c].title)}${ext ? ' ↗' : ''}</span></span></a>`; }).join('')}</div>`; }
+  const { nx, side } = navNextOwn(slug, navCtx()), f = p.path && p.path.length ? p.path.find((c) => P[c]) : null;
+  const go = (x, cls, pre) => `<a class="nav_btn${cls ? ' ' + cls : ''}" href="${navHref(x.s, x.par)}"${navExt(x.s) ? ' target="_blank" rel="noopener"' : ''}>${pre}"${esc(navTitle(x.s))}"${navExt(x.s) ? ' ↗' : ''}</a>`;
+  h += `<div class="navrow">${f ? go({ s: f, par: slug }, '', 'Begin with ') + (nx ? go(nx, 'sec', 'Or, continue to ') : '') : (nx ? (nx.from ? `<span class="endnote">End of "${esc(navTitle(nx.from))}".</span>` : '') + go(nx, '', 'Continue to ') : '') + side.map((x) => go(x, 'sec', 'See ')).join('')}${nx ? '' : `<a class="nav_btn sec" href="${href(HOME)}">Return to "${esc(crumbLabel(HOME))}"</a>`}</div>`;
   if (p.tags && p.tags.length) { const tg = p.tags.filter((t) => T[t]); if (tg.length) h += `<h3 style="margin-top:26px">This page is tagged by:</h3><div class="tagged">${tg.map((t) => `<a href="${href('term-' + t)}"><img src="ui/icon_tag.png" style="width:12px;filter:invert(.55);vertical-align:-1px;margin-right:3px" alt="">${esc(T[t][0])}</a>`).join('')}</div>`; }
   h += '<div class="comment-ic" title="Comments (disabled in local preview)"></div></section>'; return h; }
 function versionFoot(p) { return `<div class="versionfoot"><div><a>Version ${p.version || 1}</a> of this ${p.type === 'path' ? 'path' : p.type === 'tag' ? 'tag' : 'page'}, updated ${p.updated || ''} | <a>All versions</a> | <a>Metadata</a></div><div class="pw"><i></i>Powered by <a>Scalar</a> (2.6.12) | <a>Scalar Feedback</a> · <span style="color:#a33">local preview, not the course site</span></div></div>`; }
@@ -265,7 +305,7 @@ function tagListing(key) { const { pages, media } = taggedWith(key); const d = d
   d.innerHTML = `<h3>This tag is applied to:</h3>${pages.length ? `<ul>${pages.map((p) => `<li><a href="${href(p)}">${esc(P[p].title)}</a></li>`).join('')}</ul>` : ''}<div class="sg-grid">${media.map((m) => `<a href="${href('media/' + m)}"><img src="${mimg(m)}" alt="" loading="lazy"><span>${esc(M[m].title)}</span></a>`).join('')}</div><p style="margin-top:16px"><a href="#/visual-glossary">← All glossary terms</a></p>`; return d; }
 
 function renderMedia(s) { const m = M[s]; const main = $('#main'); main.innerHTML = ''; if (!m) return renderPage('missing'); setBg({}, 'media/' + s); $('#bg').style.backgroundImage = 'none'; document.title = m.title;
-  const a = document.createElement('article'); a.className = 'page'; a.innerHTML = `<h1 class="title" style="padding-bottom:24px">${esc(m.title)}</h1>`;
+  const a = document.createElement('article'); a.className = 'page'; a.innerHTML = mediaCrumb(s) + `<h1 class="title" style="padding-bottom:24px">${esc(m.title)}</h1>`;
   const st = document.createElement('div'); st.className = 'mstage';
   if (m.kind === 'audio') { st.style.textAlign = 'left'; if (m.cues) st.appendChild(audioW(s)); else st.innerHTML = `<div style="padding:28px 72px;color:#eee;font:15px Georgia"><div style="font:700 12px Lato;text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px">♪ Audio</div><audio controls preload="metadata" src="${mimg(s)}" style="width:100%"></audio></div>`; } else { st.innerHTML = `<div class="mwrap"><img src="${mimg(s)}" alt="${esc(m.title)}"></div>`; if (m.annotations) addAnnos(st.querySelector('.mwrap'), m.annotations, st.querySelector('img')); st.querySelector('img').onclick = () => lightbox(s); }
   a.appendChild(st);
