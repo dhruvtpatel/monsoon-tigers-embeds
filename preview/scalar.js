@@ -9,7 +9,7 @@ const mimg = (s) => 'media/' + M[s].file;
 const href = (slug) => '#/' + slug;
 const titleOf = (slug) => slug.startsWith('media/') ? (M[slug.slice(6)] || {}).title : ((P[slug] || {}).title || ((window.EXT || {})[slug] || {}).title);
 const imgOfMedia = (s) => (M[s].kind === 'audio' ? mimg(M[s].cues[0].img) : mimg(s));
-const thumbOf = (slug) => { if (slug.startsWith('media/')) return imgOfMedia(slug.slice(6)); const p = P[slug]; if (!p) return ((window.EXT || {})[slug] || {}).img || ''; const ms = mediaIn(slug); const m = p.header || p.media || ms.find((k) => M[k].kind !== 'audio') || ms[0]; return m ? imgOfMedia(m) : ''; };
+const thumbOf = (slug) => { if (slug.startsWith('media/')) return imgOfMedia(slug.slice(6)); const p = P[slug]; if (!p) return ((window.EXT || {})[slug] || {}).img || ''; const ms = mediaIn(slug); const m = p.thumb || p.header || p.media || ms.find((k) => M[k].kind !== 'audio') || ms[0]; return m ? imgOfMedia(m) : ''; };
 const LINKMAP = {};
 
 /* ---------- relationships derived from content ---------- */

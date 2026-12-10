@@ -378,20 +378,20 @@ window.EXT = Object.fromEntries([
   ['prambanan-temple-java', 'Prambanan Temple, Java', '-7.7520,110.4915', ''],
   ['the-tank-and-varaha', 'Shore Temple: The tank and Varaha', '12.616389,80.198611', 'https://upload.wikimedia.org/wikipedia/commons/5/5a/Miniature_Shrine_Shore_Temple.jpg'],
   ['a-herd-of-nandi-bulls-on-the-wall', 'Shore Temple: Nandi bulls on the enclosure wall', '12.616389,80.198611', ''],
-  ['26-december-2004-the-tsunami', 'Shore Temple: 26 December 2004, the tsunami', '12.616389,80.198611', ''],
-  ['c-900-1215-sea-floods-on-the-chola-coast', 'Shore Temple: c. 900-1215, tsunami evidence on the Chola coast', '12.616389,80.198611', ''],
-  ['october-1848-the-last-fragment-falls', 'Konark: October 1848, collapse of the main tower', '19.887444,86.094596', ''],
+  ['26-december-2004-the-tsunami', 'Shore Temple: 26 December 2004, the tsunami', '12.616389,80.198611', 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Rock-cut_Temple_known_as_the_Tiger_Cave_at_Saluvankuppam%2C_north_of_Mamallapuram%2C_a_photo_by_Alexander_Rea%2C_1880%27s.jpg/500px-Rock-cut_Temple_known_as_the_Tiger_Cave_at_Saluvankuppam%2C_north_of_Mamallapuram%2C_a_photo_by_Alexander_Rea%2C_1880%27s.jpg'],
+  ['c-900-1215-sea-floods-on-the-chola-coast', 'Shore Temple: c. 900-1215, tsunami evidence on the Chola coast', '12.616389,80.198611', 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Subrahmanya_Temple%2C_Saluvanakuppam_front_view.jpg/500px-Subrahmanya_Temple%2C_Saluvanakuppam_front_view.jpg'],
+  ['october-1848-the-last-fragment-falls', 'Konark: October 1848, collapse of the main tower', '19.887444,86.094596', 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Konark_Temple_painting_1848_Odisha_in_British_Museum.png/500px-Konark_Temple_painting_1848_Odisha_in_British_Museum.png'],
   ['1077-1150-the-imperial-eastern-gangas-and-puri', 'Konark: 1077-1150, the imperial Eastern Gangas and Puri', '19.887444,86.094596', ''],
   ['18th-century-the-aruna-pillar-moves-to-puri', 'Konark: 18th century, the Aruna pillar moves to Puri', '19.887444,86.094596', ''],
   ['1809-the-first-survey-view', 'Konark: 1809, the Mackenzie survey watercolor', '19.887444,86.094596', ''],
   ['c-1240-1260-king-narasimha-i-with-his-guru-1', 'Konark: King Narasimha I with his guru', '19.887444,86.094596', ''],
   ['serpents-sea-monsters-and-the-nine-planets', 'Konark: Serpents, sea monsters and the nine planets', '19.887444,86.094596', ''],
   ['puri-jagannatha-and-the-aruna-pillar', 'Konark: Puri, Jagannatha and the Aruna pillar', '19.8048,85.8179', ''],
-  ['mt-tr-stop-valmiki', 'Trincomalee: Ravana lifts Kailasa', '8.582771,81.244981', ''],
-  ['mt-tr-stop-sea', 'Trincomalee: What the sea kept', '8.5819,81.2456', ''],
-  ['mt-tr-stop-kanniya', "Trincomalee: Ravana's springs", '8.60445,81.17128', ''],
+  ['mt-tr-stop-valmiki', 'Trincomalee: Ravana lifts Kailasa', '8.582771,81.244981', 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/%E0%AE%A4%E0%AE%BF%E0%AE%B0%E0%AF%81%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AF%8B%E0%AE%A3%E0%AF%87%E0%AE%9A%E0%AF%8D%E0%AE%9A%E0%AE%B0%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AE%BF%E0%AE%A9%E0%AF%8D_%E0%AE%9A%E0%AE%BF%E0%AE%95%E0%AE%B0%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AE%BF%E0%AE%B2%E0%AF%8D_%E0%AE%87%E0%AE%B0%E0%AE%BE%E0%AE%B5%E0%AE%A3%E0%AE%A9%E0%AF%8D.jpg/500px-%E0%AE%A4%E0%AE%BF%E0%AE%B0%E0%AF%81%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AF%8B%E0%AE%A3%E0%AF%87%E0%AE%9A%E0%AF%8D%E0%AE%9A%E0%AE%B0%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AE%BF%E0%AE%A9%E0%AF%8D_%E0%AE%9A%E0%AE%BF%E0%AE%95%E0%AE%B0%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AE%BF%E0%AE%B2%E0%AF%8D_%E0%AE%87%E0%AE%B0%E0%AE%BE%E0%AE%B5%E0%AE%A3%E0%AE%A9%E0%AF%8D.jpg'],
+  ['mt-tr-stop-sea', 'Trincomalee: What the sea kept', '8.5819,81.2456', 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/UnderwaterKoneswaramstatuesruins_01.png/500px-UnderwaterKoneswaramstatuesruins_01.png'],
+  ['mt-tr-stop-kanniya', "Trincomalee: Ravana's springs", '8.60445,81.17128', 'https://atg-prod-scalar.s3.amazonaws.com/haa-81-art-of-monsoon-asia/media/mt-tr-pil-kanniya_thumb.jpg'],
   ['mt-tr-stop-hymns', "Trincomalee: Sambandar's hymn to the sea-washed hill", '8.5819,81.2456', ''],
-  ['stories-on-the-balustrades', 'Prambanan: Ramayana and Krishna reliefs', '-7.7520,110.4915', ''],
+  ['stories-on-the-balustrades', 'Prambanan: Ramayana and Krishna reliefs', '-7.7520,110.4915', 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Candi_Prambanan_-_017_Ramayana_Relief%2C_Siva_Temple_%2812043046146%29.jpg/500px-Candi_Prambanan_-_017_Ramayana_Relief%2C_Siva_Temple_%2812043046146%29.jpg'],
 ].map(([k, t, c, img]) => [k, { title: t, coverage: c, img, url: SC + k }]));
 
 /* ================================ BOOK SHELL ================================ */
@@ -1032,7 +1032,7 @@ pg('pu-h-1230', { title: '1230: Jagannatha becomes king', parent: 'puri-history'
   desc: `Anangabhima III dedicates his kingdom to Jagannatha and rules as the god's deputy.`,
   meta: { 'dcterms:temporal': '1230', 'dcterms:coverage': CO, 'dcterms:spatial': 'Puri' },
   body: `<x-media s="pu-deities-19c" size="medium" cap="desc"></x-media><p>In 1230, the Ganga king Anangabhima III, who ruled between 1211 and 1238, dedicated his kingdom to Jagannatha. The god became the formal sovereign after this, and the king ruled in his name. Kulke wrote that Anangabhima was "the veritable founder" of this arrangement and of the current setup at Puri of worshiping three gods. Later Gajapati kings of Odisha kept the role, and the king of Puri still sweeps the chariots before the Ratha Yatra.</p><x-media s="pu-chhera-pahanra" size="small" align="right" cap="desc"></x-media><div class="clear"></div>${CN(L('sk-d-kurma', 'Srikurmam: the Kurma image'))}${S(src.kulke81, src.kulke78)}` });
-pg('pu-h-1568', { title: '1568: Kalapahar burns the images', parent: 'puri-history', tags: ['vishnu'],
+pg('pu-h-1568', { title: '1568: Kalapahar burns the images', parent: 'puri-history', thumb: 'pu-kalighat-cleveland', tags: ['vishnu'],
   desc: `Kalapahar destroys the wooden gods, and part of Jagannatha was saved.`,
   meta: { 'dcterms:temporal': '1568', 'dcterms:date': '1568; new images installed c. 1580 (Starza)', 'dcterms:coverage': CO, 'dcterms:spatial': 'Puri' },
   body: `<p>In 1568, the wooden images of the gods were destroyed by Kalapahar. According to Starza, the attack happened around 1568, and it took about a decade until King Ramachandra installed new images around 1580. The temple's own tradition, recorded in the Madala Panji and summarized by Kulke, says that Kalapahar burned the image of Jagannatha on the banks of the Ganges and that a devotee, Bisar Mohanty, carried the part that had not yet been burned, known as the "Brahman," to Kujang. In a way, this story is quite similar to the Nabakalebara ceremony: the wooden body can be lost or replaced, but the "Brahman" inside it passes on.</p>${U(`The rescue is temple tradition, and the Madala Panji that records it was only begun around 1600.`)}${CN(L('pu-h-2015', '2015: Nabakalebara'), L('pu-d-gods', 'Three wooden gods'))}${S(src.starza, src.kulke74)}` });
@@ -1291,7 +1291,7 @@ Object.values(P).forEach((p) => {
   link('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&display=swap');
   var css = { skin: '', leaflet: '' };
   function getCss(url, key) { fetch(url).then(function (r) { return r.text(); }).then(function (t) { css[key] = t; ready(); }, function () { ready(); }); }
-  getCss(BASE + 'skin/skin.css?v=1796875926765', 'skin');
+  getCss(BASE + 'skin/skin.css?v=1796876033631', 'skin');
   if (needMap) { pending++; getCss('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css', 'leaflet'); }
   if (needMap) whenLoaded(script('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js'));
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', ready); else ready();
@@ -1317,7 +1317,7 @@ const mimg = (s) => MT.media(M[s]);
 const href = (slug) => MT.href(slug);
 const titleOf = (slug) => slug.startsWith('media/') ? (M[slug.slice(6)] || {}).title : ((P[slug] || {}).title || ((window.EXT || {})[slug] || {}).title);
 const imgOfMedia = (s) => (M[s].kind === 'audio' ? mimg(M[s].cues[0].img) : mimg(s));
-const thumbOf = (slug) => { if (slug.startsWith('media/')) return imgOfMedia(slug.slice(6)); const p = P[slug]; if (!p) return ((window.EXT || {})[slug] || {}).img || ''; const ms = mediaIn(slug); const m = p.header || p.media || ms.find((k) => M[k].kind !== 'audio') || ms[0]; return m ? imgOfMedia(m) : ''; };
+const thumbOf = (slug) => { if (slug.startsWith('media/')) return imgOfMedia(slug.slice(6)); const p = P[slug]; if (!p) return ((window.EXT || {})[slug] || {}).img || ''; const ms = mediaIn(slug); const m = p.thumb || p.header || p.media || ms.find((k) => M[k].kind !== 'audio') || ms[0]; return m ? imgOfMedia(m) : ''; };
 const LINKMAP = {};
 
 /* ---------- relationships derived from content ---------- */
