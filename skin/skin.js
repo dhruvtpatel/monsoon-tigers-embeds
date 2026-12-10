@@ -708,7 +708,7 @@ const skSrc = {
   igi8: `<em>Imperial Gazetteer of India</em>, new ed., vol. 8 (Oxford: Clarendon Press, 1908), 249, s.v. "Bissamcuttack"`,
   sewell: `Robert Sewell, <em>Lists of the Antiquarian Remains in the Presidency of Madras</em>, vol. 1 (Madras: Government Press, 1882), 9-10`,
   igi12: `<em>Imperial Gazetteer of India</em>, new ed., vol. 12 (Oxford: Clarendon Press, 1908), 146-47, s.v. "Ganjam District"`,
-  horsburgh17: `James Horsburgh, <em>India Directory, or, Directions for Sailing to and from the East Indies</em>, 2nd ed., vol. 1 (London: Black, Parbury, and Allen, 1817), 396-97`,
+  horsburgh17: `James Horsburgh, <em>India Directory, or, Directions for Sailing to and from the East Indies</em>, 2nd ed., vol. 1 (London: Black, Parbury, and Allen, 1817)`,
   bbp87: `<em>The Bay of Bengal Pilot</em> (London: Hydrographic Office, Admiralty, 1887), 134-36`,
   bbp53s: `<em>Bay of Bengal Pilot</em>, 8th ed. (London: Hydrographic Department, Admiralty, 1953), 211-12`,
   glo90: `European Space Agency, Copernicus DEM GLO-90 (2021), accessed through the Open-Meteo elevation API, December 2026`,
@@ -1267,7 +1267,7 @@ Object.values(P).forEach((p) => {
   link('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&display=swap');
   var css = { skin: '', leaflet: '' };
   function getCss(url, key) { fetch(url).then(function (r) { return r.text(); }).then(function (t) { css[key] = t; ready(); }, function () { ready(); }); }
-  getCss(BASE + 'skin/skin.css?v=1796871906600', 'skin');
+  getCss(BASE + 'skin/skin.css?v=1796872046273', 'skin');
   if (needMap) { pending++; getCss('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css', 'leaflet'); }
   if (needMap) whenLoaded(script('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js'));
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', ready); else ready();

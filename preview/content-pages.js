@@ -353,7 +353,7 @@ const skSrc = {
   igi8: `<em>Imperial Gazetteer of India</em>, new ed., vol. 8 (Oxford: Clarendon Press, 1908), 249, s.v. "Bissamcuttack"`,
   sewell: `Robert Sewell, <em>Lists of the Antiquarian Remains in the Presidency of Madras</em>, vol. 1 (Madras: Government Press, 1882), 9-10`,
   igi12: `<em>Imperial Gazetteer of India</em>, new ed., vol. 12 (Oxford: Clarendon Press, 1908), 146-47, s.v. "Ganjam District"`,
-  horsburgh17: `James Horsburgh, <em>India Directory, or, Directions for Sailing to and from the East Indies</em>, 2nd ed., vol. 1 (London: Black, Parbury, and Allen, 1817), 396-97`,
+  horsburgh17: `James Horsburgh, <em>India Directory, or, Directions for Sailing to and from the East Indies</em>, 2nd ed., vol. 1 (London: Black, Parbury, and Allen, 1817)`,
   bbp87: `<em>The Bay of Bengal Pilot</em> (London: Hydrographic Office, Admiralty, 1887), 134-36`,
   bbp53s: `<em>Bay of Bengal Pilot</em>, 8th ed. (London: Hydrographic Department, Admiralty, 1953), 211-12`,
   glo90: `European Space Agency, Copernicus DEM GLO-90 (2021), accessed through the Open-Meteo elevation API, December 2026`,
